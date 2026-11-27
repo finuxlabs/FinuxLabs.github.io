@@ -1,0 +1,3614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finux Labs — Procurement Agentic Factory (25 Slides)</title>
+    <meta name="description" content="Finux Labs' 25-slide pitch for client-specific procurement agents and workflows, with the PCB-5410 test case and a two-stage funding plan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* Stage & Canvas (Slide 16 Warm Editorial Theme) */
+            --stage-bg: #0A0D18;
+            --canvas: #F4F2EB;
+            --canvas-card: #FFFFFF;
+
+            /* Slide Ink & Typography (Slide 16 Slate-Teal Palette) */
+            --ink: #183440;
+            --ink-sec: #2D4A53;
+            --muted: #5E747C;
+            --muted-light: #7A8D93;
+
+            /* Brand & Accents (Slide 16 Terracotta & Deep Slate-Teal) */
+            --primary-purple: #C14424;
+            --primary-purple-hover: #A6361A;
+            --slate-primary: #183440;
+            --slate-primary-hover: #0E2028;
+            --lavender: #D96B4E;
+            --lavender-light: #F8EBE6;
+            --lavender-border: #E6BFB3;
+            --mint: #1F6E58;
+            --mint-glow: #288A6E;
+            --mint-light: #E7F2EE;
+            --mint-border: #B6D4C9;
+            --sky: #3B7A8C;
+            --cyan: #C14424;
+            --orange: #D9822B;
+            --lilac: #7A8D93;
+
+            /* Lines & Borders */
+            --line: #D8D4C8;
+            --line-light: #E6E2D8;
+            --white: #FFFFFF;
+
+            /* Dark Slide Theme Tokens (Slide 1 Cover) */
+            --dark-bg: #10142B;
+            --dark-card: #161B37;
+            --dark-card-alt: #1D2348;
+            --dark-border: #262E52;
+            --dark-text: #FFFFFF;
+            --dark-muted: #A8B2C8;
+            --dark-sub: #7A8699;
+            --dark-teal: #132E35;
+            --dark-teal-border: #1E5E58;
+
+            --shadow-sm: 0 2px 8px rgba(24, 52, 64, 0.06);
+            --shadow-md: 0 4px 18px rgba(24, 52, 64, 0.10);
+            --shadow-dark: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --deck-max-width: 1120px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 68px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--ink);
+            background: var(--stage-bg);
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        /* Top Sticky Navbar */
+        .deck-navbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(16, 20, 43, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-dark);
+            padding: 8px 18px;
+        }
+
+        .navbar-content {
+            max-width: var(--deck-max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-downloads {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .hub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+            background: #181E3B;
+            border: 1px solid #2B3566;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .hub-link:hover {
+            background: #252D56;
+            color: var(--mint);
+            border-color: var(--mint);
+        }
+
+        .deck-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--primary-purple);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .deck-title-text {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: #181E3B;
+            border: 1px solid #2B3566;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill-btn:hover {
+            background: #252D56;
+            color: var(--mint);
+            border-color: var(--mint);
+        }
+
+        .slide-dropdown {
+            appearance: none;
+            -webkit-appearance: none;
+            background: #181E3B url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8B2C8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 8px center/12px;
+            border: 1px solid #2B3566;
+            color: #FFFFFF;
+            font-size: 0.80rem;
+            font-weight: 600;
+            padding: 5px 26px 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            outline: none;
+            max-width: 230px;
+            transition: border-color 0.15s ease;
+        }
+
+        .slide-dropdown:focus {
+            border-color: var(--primary-purple);
+        }
+
+        .slide-counter {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dark-muted);
+            min-width: 44px;
+            text-align: center;
+        }
+
+        .nav-icon-btn {
+            background: #181E3B;
+            border: 1px solid #2B3566;
+            color: #FFFFFF;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: all 0.15s ease;
+        }
+
+        .nav-icon-btn:hover {
+            background: #252D56;
+            color: var(--mint);
+            border-color: var(--mint);
+        }
+
+        /* Presentation Container */
+        .presentation-deck {
+            width: 100%;
+            max-width: var(--deck-max-width);
+            margin: 24px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            padding: 0 16px;
+        }
+
+        /* Slide Canvas (Base Light Slide) */
+        .slide-canvas {
+            background: var(--canvas);
+            width: 100%;
+            box-sizing: border-box;
+            aspect-ratio: 16 / 9;
+            min-height: 560px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            position: relative;
+            padding: 36px 48px 24px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* Slide Header */
+        .slide-head {
+            margin-bottom: 18px;
+            width: 100%;
+        }
+
+        .slide-head .kicker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .slide-head .title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.18;
+            margin-bottom: 5px;
+            letter-spacing: -0.015em;
+        }
+
+        .slide-head .subtitle {
+            font-size: 1.02rem;
+            font-weight: 400;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* Slide Content Area */
+        .content-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            min-height: 0;
+        }
+
+        /* Slide Footer */
+        .slide-foot {
+            margin-top: 16px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 8px;
+            width: 100%;
+        }
+
+        .foot-brand {
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: 0.05em;
+            font-size: 0.80rem;
+        }
+
+        .foot-note {
+            font-size: 0.74rem;
+            color: var(--muted);
+            text-align: center;
+            max-width: 80%;
+            line-height: 1.3;
+        }
+
+        .foot-num {
+            font-weight: 700;
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-align: right;
+        }
+
+        /* ==================== DARK SLIDES (1, 8, 11, 15) ==================== */
+        .slide-dark {
+            background: var(--dark-bg);
+            border-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .slide-dark .title {
+            color: #FFFFFF;
+        }
+
+        .slide-dark .subtitle {
+            color: var(--dark-muted);
+        }
+
+        .slide-dark .slide-foot {
+            border-top-color: #202747;
+            color: var(--dark-sub);
+        }
+
+        .slide-dark .foot-brand {
+            color: var(--dark-muted);
+        }
+
+        .slide-dark .foot-note {
+            color: var(--dark-sub);
+        }
+
+        .slide-dark .foot-num {
+            color: var(--dark-sub);
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .deck-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .deck-table th {
+            background: var(--slate-primary);
+            color: var(--white);
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+
+        .deck-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--line-light);
+            color: var(--ink);
+            line-height: 1.35;
+            vertical-align: top;
+        }
+
+        .deck-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .deck-table tr:hover td {
+            background: #F9F8F3;
+        }
+
+        .deck-table tr.total-row td {
+            font-weight: 800;
+            background: var(--lavender-light);
+            border-top: 1.5px solid var(--primary-purple);
+            color: var(--ink);
+        }
+
+        /* Dark Tables (Slide 12 & Slide 15) */
+        .slide-dark .deck-table {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+        }
+
+        .slide-dark .deck-table th {
+            background: var(--primary-purple);
+            color: #FFFFFF;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .slide-dark .deck-table td {
+            border-bottom: 1px solid var(--dark-border);
+            color: #FFFFFF;
+            background: var(--dark-card);
+        }
+
+        .slide-dark .deck-table tr:hover td {
+            background: var(--dark-card-alt);
+        }
+
+        .slide-dark .deck-table tr.total-row td {
+            background: var(--dark-teal);
+            border-top: 1.5px solid var(--dark-teal-border);
+            color: var(--mint);
+        }
+
+        /* Reusable Column Layouts */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .two-column-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Slide 1 Cover */
+        .slide-cover-canvas {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            background: #10142B;
+        }
+
+        .cover-container {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        .cover-left {
+            padding: 68px 45px 36px 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+            max-width: 58%;
+        }
+
+        .cover-brand-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .cover-brand-bottom {
+            position: absolute;
+            right: 48px;
+            bottom: 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        .cover-headline {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+
+        .cover-subheadline {
+            font-size: 1.18rem;
+            font-weight: 500;
+            color: var(--dark-muted);
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .cover-meta {
+            margin-top: auto;
+        }
+
+        .cover-raise-tag {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #4ECCA3;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+
+        .cover-date-tag {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--dark-sub);
+        }
+
+        .cover-right-bg {
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: 38% center;
+            background-repeat: no-repeat;
+        }
+
+        /* Slide 2 Specifics */
+        .slide2-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .slide2-labels-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 40px;
+        }
+
+        .actor-label {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .rounds-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            text-align: center;
+        }
+
+        .slide2-illustration {
+            max-width: 100%;
+            max-height: 310px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .slide-highlight-bottom {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-top: 6px;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* Slide 3 Specifics */
+        .big-callout-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+            margin-bottom: 24px;
+        }
+
+        .stakeholder-tags {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .steps-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .step-item-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: 4px;
+            padding: 10px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-item-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .step-item-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* Slide 4 Process Grid */
+        .process-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .process-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--primary-purple);
+            border-radius: 4px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-num-badge {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+            line-height: 1;
+        }
+
+        .process-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .process-card p {
+            font-size: 0.86rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        #slide-3 .big-callout-text {
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+        }
+
+        #slide-3 .stakeholder-tags {
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        #slide-3 .steps-stack {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        #slide-3 .step-item-card {
+            padding: 10px;
+        }
+
+        @media screen and (max-width: 600px) {
+            #slide-3 .steps-stack {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .decision-assistant-layout,
+        .outcome-space-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            align-items: center;
+            gap: 24px;
+            min-height: 0;
+        }
+
+        #slide-4 .process-cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        #slide-4 .process-card {
+            padding: 12px;
+            gap: 6px;
+        }
+
+        .feasible-interval-figure,
+        .outcome-space-figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .feasible-interval-figure img,
+        .outcome-space-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media screen and (max-width: 880px) {
+            .decision-assistant-layout,
+            .outcome-space-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            #slide-4 .process-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Slide 7 & 7 Product Mockup Slides */
+        .app-screenshot-frame {
+            width: 100%;
+            max-height: 340px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+        }
+
+        .app-screenshot-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .feature-bullets-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .feature-bullets-list li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+
+        .feature-bullets-list li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--primary-purple);
+            font-size: 1.1rem;
+            top: -1px;
+        }
+
+        .pill-action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--slate-primary);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 6px;
+            width: fit-content;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 12px rgba(24, 52, 64, 0.18);
+        }
+
+        .pill-action-link:hover {
+            background: var(--slate-primary-hover);
+            box-shadow: 0 6px 16px rgba(24, 52, 64, 0.28);
+        }
+
+        .iris-highlight-box {
+            background: var(--lavender-light);
+            border: 1px solid var(--lavender-border);
+            border-radius: 4px;
+            padding: 12px 14px;
+            color: var(--primary-purple);
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        /* Slide 8 Stacked Bar Chart */
+        .chart-container-split {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 32px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .bids-chart-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .chart-row-item {
+            display: grid;
+            grid-template-columns: 90px 1fr 65px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chart-row-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .chart-row-total {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .stacked-bar-track {
+            height: 32px;
+            background: #E6E2D8;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            width: 100%;
+            position: relative;
+        }
+
+        .bar-seg {
+            height: 100%;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        /* Stacked Bar Colors harmonized with Slide 16 palette */
+        .bar-material { background: #183440; }
+        .bar-transport { background: #C14424; }
+        .bar-ordering { background: #3B7A8C; }
+        .bar-cycle { background: #D9822B; }
+        .bar-safety { background: #7A8D93; }
+
+        .chart-legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line-light);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--muted);
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .chart-stats-callouts {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .stat-badge-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-val {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .stat-val.iris-color {
+            color: var(--primary-purple);
+        }
+
+        .stat-lbl {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* ==================== SLIDE 5 FLOWCHART (SLIDE 16 THEME WITH AVATARS) ==================== */
+        .negotiation-flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            margin: auto 0;
+        }
+
+        .flow-top-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+        }
+
+        .flow-agent-box {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--slate-primary);
+            border-radius: 6px;
+            padding: 30px 20px 18px 20px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            text-align: center;
+        }
+
+        .flow-avatar-wrapper {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+        }
+
+        .flow-avatar-top {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(24, 52, 64, 0.22));
+        }
+
+        .flow-agent-box h3 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .flow-agent-box p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        .flow-exchange-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .exchange-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+        }
+
+        .exchange-arrow-graphic {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-purple);
+            font-size: 1.2rem;
+        }
+
+        .exchange-sub {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .flow-arrow-down {
+            color: var(--slate-primary);
+            font-size: 1.35rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .flow-initial-agreement {
+            background: rgba(24, 52, 64, 0.06);
+            border: 1.5px solid rgba(24, 52, 64, 0.20);
+            border-radius: 6px;
+            padding: 12px 28px;
+            text-align: center;
+            width: 55%;
+        }
+
+        .flow-initial-agreement h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .flow-initial-agreement p {
+            font-size: 0.88rem;
+            color: var(--ink-sec);
+        }
+
+        .flow-human-review-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 6px;
+        }
+
+        .flow-human-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flow-avatar-human {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(24, 52, 64, 0.22));
+        }
+
+        .flow-human-pill {
+            background: var(--primary-purple);
+            color: #FFFFFF;
+            border-radius: 6px;
+            padding: 12px 36px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(193, 68, 36, 0.28);
+            min-width: 320px;
+        }
+
+        .flow-human-pill h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            margin: 0;
+            color: #FFFFFF;
+        }
+
+        .flow-human-sub {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-align: center;
+        }
+
+        /* Slide 10 Specifics */
+        .large-stat-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--primary-purple);
+            border-radius: 4px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .giant-metric-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        .giant-metric-number.mint-variant {
+            color: var(--mint);
+        }
+
+        .stat-desc-lead {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .sub-breakdown-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line-light);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .pill-chip {
+            background: var(--lavender-light);
+            color: var(--primary-purple);
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* Slide 12 Pilot / Sub Split (Slide 16 Theme) */
+        .pricing-cards-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .pricing-box {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--slate-primary);
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pricing-box.lavender-accent {
+            border-top-color: var(--primary-purple);
+        }
+
+        .pricing-price-val {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--slate-primary);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .pricing-price-val.lavender-color {
+            color: var(--primary-purple);
+        }
+
+        .pricing-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .pricing-details {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .banner-highlight-bar {
+            background: var(--lavender-light);
+            border: 1px solid var(--lavender-border);
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+            text-align: center;
+        }
+
+        .delegation-evidence-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            align-items: center;
+            gap: 24px;
+            min-height: 0;
+        }
+
+        .delegation-infographic {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .delegation-infographic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+        }
+
+        #slide-6 .arch-grid-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        #slide-6 .arch-box {
+            padding: 10px;
+            min-height: 80px;
+        }
+
+        #slide-6 .arch-box h4 {
+            font-size: 0.95rem;
+        }
+
+        #slide-6 .arch-box p {
+            font-size: 0.8rem;
+        }
+
+        @media screen and (max-width: 880px) {
+            .delegation-evidence-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .delegation-infographic img {
+                max-height: none;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            #slide-6 .arch-grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Slide 6 Architecture 6-Box Grid */
+        .arch-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .arch-box {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .arch-box.highlight-purple {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+
+        .arch-box.highlight-purple h4 {
+            color: var(--white);
+        }
+
+        .arch-box.highlight-purple p {
+            color: #FCEEE9;
+        }
+
+        .arch-box h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 4px;
+            line-height: 1.25;
+        }
+
+        .arch-box p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* Slide 14 Timeline */
+        .timeline-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .timeline-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: 4px;
+            padding: 12px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-card h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+            margin-bottom: 3px;
+        }
+
+        .timeline-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* Slide 14 Layout & Dedicated QR Spotlight */
+        .slide14-layout-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .qr-spotlight-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--primary-purple);
+            border-radius: 6px;
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .qr-spotlight-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qr-spotlight-img {
+            width: 154px;
+            height: 154px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 6px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(16, 20, 43, 0.08);
+            display: block;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .qr-spotlight-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(108, 92, 231, 0.2);
+        }
+
+        .qr-spotlight-sub {
+            font-size: 0.80rem;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        .qr-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--slate-primary);
+            color: #FFFFFF !important;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 6px;
+            width: 100%;
+            transition: background 0.15s ease;
+        }
+
+        .qr-pill-btn:hover {
+            background: var(--slate-primary-hover);
+        }
+
+        /* ==================== SLIDE 15 (SLIDE 16 THEME & USE OF FUNDS) ==================== */
+        .slide15-split {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 32px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .dark-highlight-box {
+            background: var(--lavender-light);
+            border: 1px solid var(--lavender-border);
+            border-radius: 4px;
+            padding: 12px 14px;
+            color: var(--primary-purple);
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            margin-top: 14px;
+        }
+
+        .slide15-table {
+            width: 100% !important;
+            min-width: 0 !important;
+            table-layout: auto;
+        }
+
+        .slide15-table th,
+        .slide15-table td {
+            padding: 10px 14px;
+        }
+
+        .slide15-table th:last-child,
+        .slide15-table td:last-child {
+            text-align: right;
+            white-space: nowrap;
+            width: 110px;
+            padding-right: 16px;
+        }
+
+        /* Slide 16 Specifics - AI Summit Vancouver 2026 */
+        .slide16-canvas {
+            background-color: #F4F2EB;
+            background-image: url('assets/slide_16_clean_hero_canvas.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+            color: #183440;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .slide16-container {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .slide16-left {
+            padding: 50px 36px 24px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+            max-width: 55%;
+        }
+
+        .summit-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #C14424;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .summit-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #C14424;
+            display: inline-block;
+            box-shadow: 0 0 8px rgba(193, 68, 36, 0.5);
+        }
+
+        .slide16-hero-title {
+            font-size: 2.85rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #183440;
+            letter-spacing: -0.025em;
+            margin-bottom: 24px;
+        }
+
+        .slide16-hero-accent {
+            color: #C14424;
+        }
+
+        .summit-mark {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.19em;
+            line-height: 1;
+            display: inline-block;
+            color: inherit;
+            vertical-align: -0.01em;
+        }
+
+        .slide16-hero-title .summit-mark {
+            margin-right: 0.22em;
+        }
+
+        .cover-headline .summit-mark {
+            margin-right: 0.04em;
+        }
+
+        .summit-mark span {
+            color: #C14424;
+        }
+
+        .summit-meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .summit-tag {
+            background: rgba(24, 52, 64, 0.06);
+            border: 1px solid rgba(24, 52, 64, 0.14);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #2D4A53;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        a.summit-tag {
+            background: rgba(193, 68, 36, 0.11);
+            border: 1.5px solid #C14424;
+            color: #C14424;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(193, 68, 36, 0.15);
+            cursor: pointer;
+        }
+
+        a.summit-tag:hover {
+            background: #C14424;
+            border-color: #C14424;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(193, 68, 36, 0.28);
+        }
+
+        .summit-cta-box {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summit-primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #183440;
+            color: #FFFFFF !important;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 13px 24px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(24, 52, 64, 0.2);
+            width: fit-content;
+        }
+
+        .summit-primary-btn:hover {
+            background: #0E2028;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(24, 52, 64, 0.3);
+        }
+
+        .summit-url-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #7A8D93;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.2s ease;
+        }
+
+        .summit-url-text:hover {
+            color: #C14424;
+            text-decoration: underline;
+        }
+
+        /* ==================== RESPONSIVE MEDIA QUERIES ==================== */
+        @media screen and (max-width: 880px) {
+            .deck-navbar {
+                padding: 8px 12px;
+            }
+
+            .navbar-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .nav-brand {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .deck-title-text {
+                display: none;
+            }
+
+            .nav-actions {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .slide-dropdown {
+                flex: 1 1 0;
+                width: 0;
+                min-width: 0;
+            }
+
+            .presentation-deck {
+                margin: 14px auto;
+                padding: 0 10px;
+                gap: 18px;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+                overflow-x: hidden;
+            }
+
+            .slide-canvas {
+                aspect-ratio: auto;
+                min-height: auto;
+                padding: 24px 18px 16px 18px;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            .slide-cover-canvas {
+                padding: 0 !important;
+                background: linear-gradient(135deg, rgba(16, 20, 43, 0.94) 0%, rgba(16, 20, 43, 0.82) 55%, rgba(16, 20, 43, 0.68) 100%), url('assets/slide_1_img_1.png') no-repeat 75% center / cover !important;
+            }
+
+            .cover-container {
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                min-height: 480px;
+            }
+
+            .cover-left {
+                padding: 36px 24px 32px 24px !important;
+                max-width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                flex: 1 !important;
+            }
+
+            .cover-right-bg {
+                display: none !important;
+            }
+
+            .cover-brand-bottom {
+                right: 24px;
+                bottom: 20px;
+                font-size: 0.82rem;
+            }
+
+            .content-body,
+            .two-column,
+            .two-column-split,
+            .slide14-layout-grid,
+            .slide15-split,
+            .chart-container-split {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            .qr-spotlight-img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .slide15-table th,
+            .slide15-table td {
+                padding: 8px 12px;
+            }
+
+            .slide15-table th:last-child,
+            .slide15-table td:last-child {
+                width: 90px;
+                padding-right: 12px;
+            }
+
+            .process-cards-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .pricing-cards-split {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .arch-grid-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            /* Slide 5 Flowchart Mobile (Preserve Desktop Layout) */
+            #slide-5 .content-body {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                min-width: 0 !important;
+                padding-top: 18px;
+            }
+
+            .negotiation-flowchart {
+                gap: 10px;
+                margin: 4px 0;
+                width: 100%;
+            }
+
+            .flow-top-row {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .flow-agent-box {
+                padding: 24px 10px 12px 10px;
+                min-width: 0;
+            }
+
+            .flow-avatar-wrapper {
+                width: 46px;
+                height: 46px;
+                top: -23px;
+            }
+
+            .flow-avatar-top {
+                width: 46px;
+                height: 46px;
+            }
+
+            .flow-agent-box h3 {
+                font-size: 0.96rem;
+                margin-bottom: 2px;
+            }
+
+            .flow-agent-box p {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+
+            .flow-exchange-center {
+                padding: 0 4px;
+                max-width: 110px;
+                gap: 3px;
+            }
+
+            .exchange-title {
+                font-size: 0.88rem;
+                line-height: 1.2;
+            }
+
+            .exchange-arrow-graphic {
+                font-size: 1.05rem;
+                gap: 5px;
+            }
+
+            .exchange-sub {
+                font-size: 0.70rem;
+                line-height: 1.2;
+            }
+
+            .flow-arrow-down {
+                font-size: 1.15rem;
+            }
+
+            .flow-initial-agreement {
+                width: 70%;
+                max-width: 320px;
+                padding: 8px 16px;
+            }
+
+            .flow-initial-agreement h4 {
+                font-size: 0.98rem;
+                margin-bottom: 2px;
+            }
+
+            .flow-initial-agreement p {
+                font-size: 0.75rem;
+            }
+
+            .flow-human-review-container {
+                gap: 4px;
+                width: 100%;
+            }
+
+            .flow-human-row {
+                gap: 12px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .flow-avatar-human {
+                width: 44px;
+                height: 44px;
+                flex-shrink: 0;
+            }
+
+            .flow-human-pill {
+                min-width: 0;
+                padding: 10px 22px;
+            }
+
+            .flow-human-pill h3 {
+                font-size: 0.98rem;
+                margin: 0;
+            }
+
+            .flow-human-sub {
+                font-size: 0.78rem;
+            }
+
+            .slide2-labels-bar {
+                padding: 0;
+            }
+
+            .slide2-illustration {
+                max-height: 220px;
+            }
+
+            .bids-chart-card {
+                padding: 14px;
+            }
+
+            .chart-row-item {
+                grid-template-columns: 75px 1fr 55px;
+                gap: 8px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            html {
+                scroll-padding-top: 92px;
+            }
+
+            .deck-navbar {
+                padding: 6px 8px;
+            }
+
+            .navbar-content {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            .nav-brand {
+                width: 100%;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+                box-sizing: border-box;
+            }
+
+            .brand-left {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                min-width: 0;
+            }
+
+            .brand-downloads {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex-shrink: 0;
+            }
+
+            .hub-link {
+                padding: 4px 7px;
+                font-size: 0.72rem;
+            }
+
+            .deck-badge {
+                font-size: 0.65rem;
+                padding: 2px 5px;
+            }
+
+            .nav-pill-btn {
+                font-size: 0.68rem;
+                padding: 3px 6px;
+            }
+
+            .nav-actions {
+                width: 100%;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                box-sizing: border-box;
+            }
+
+            .slide-dropdown {
+                flex: 1 1 0;
+                width: 0;
+                min-width: 0;
+                font-size: 0.72rem;
+                padding: 4px 20px 4px 6px;
+                height: 29px;
+            }
+
+            .slide-counter {
+                min-width: 36px;
+                font-size: 0.72rem;
+            }
+
+            .nav-icon-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 0.72rem;
+            }
+
+            .slide-canvas {
+                padding: 16px 14px 12px 14px;
+                border-radius: 2px;
+            }
+
+            .slide-head {
+                margin-bottom: 12px;
+            }
+
+            .slide-head .title {
+                font-size: 1.35rem;
+                line-height: 1.2;
+            }
+
+            .slide-head .subtitle {
+                font-size: 0.85rem;
+                line-height: 1.3;
+            }
+
+            .cover-brand-title {
+                font-size: 1.6rem;
+                margin-bottom: 14px;
+            }
+
+            .cover-headline {
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+            }
+
+            .cover-subheadline {
+                font-size: 0.95rem;
+                margin-bottom: 16px;
+            }
+
+            .cover-raise-tag {
+                font-size: 1.15rem;
+            }
+
+            .cover-right-bg {
+                display: none !important;
+            }
+
+            .big-callout-text {
+                font-size: 1.45rem;
+                margin-bottom: 14px;
+            }
+
+            .giant-metric-number {
+                font-size: 2.6rem;
+            }
+
+            .actor-label {
+                font-size: 1.05rem;
+            }
+
+            .rounds-label {
+                font-size: 0.92rem;
+            }
+
+            .slide-highlight-bottom {
+                font-size: 0.98rem;
+            }
+
+            .process-cards-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .arch-grid-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .chart-row-item {
+                grid-template-columns: 65px 1fr 48px;
+                gap: 6px;
+            }
+
+            .chart-row-label {
+                font-size: 0.78rem;
+            }
+
+            .chart-row-total {
+                font-size: 0.76rem;
+            }
+
+            .stacked-bar-track {
+                height: 24px;
+            }
+
+            .chart-legend-row {
+                font-size: 0.68rem;
+                gap: 8px 12px;
+            }
+
+            .deck-table th,
+            .deck-table td {
+                padding: 7px 8px;
+                font-size: 0.78rem;
+            }
+
+            .slide15-table th:last-child,
+            .slide15-table td:last-child {
+                width: 75px;
+                padding-right: 8px;
+            }
+
+            /* Slide 5 Flowchart Handheld Mobile (Preserve Desktop Layout) */
+            #slide-5 .content-body {
+                padding-top: 14px;
+            }
+
+            .negotiation-flowchart {
+                gap: 8px;
+                margin: 4px 0;
+            }
+
+            .flow-top-row {
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                gap: 6px;
+            }
+
+            .flow-agent-box {
+                padding: 20px 6px 8px 6px;
+                border-radius: 5px;
+            }
+
+            .flow-avatar-wrapper {
+                width: 38px;
+                height: 38px;
+                top: -19px;
+            }
+
+            .flow-avatar-top {
+                width: 38px;
+                height: 38px;
+            }
+
+            .flow-agent-box h3 {
+                font-size: 0.80rem;
+                line-height: 1.2;
+                margin-bottom: 2px;
+            }
+
+            .flow-agent-box p {
+                font-size: 0.65rem;
+                line-height: 1.22;
+            }
+
+            .flow-exchange-center {
+                padding: 0 2px;
+                max-width: 82px;
+                gap: 2px;
+            }
+
+            .exchange-title {
+                font-size: 0.68rem;
+                line-height: 1.15;
+            }
+
+            .exchange-arrow-graphic {
+                font-size: 0.88rem;
+                gap: 3px;
+            }
+
+            .exchange-sub {
+                font-size: 0.58rem;
+                line-height: 1.15;
+            }
+
+            .flow-arrow-down {
+                font-size: 0.98rem;
+            }
+
+            .flow-initial-agreement {
+                width: 78%;
+                max-width: 250px;
+                padding: 6px 12px;
+            }
+
+            .flow-initial-agreement h4 {
+                font-size: 0.82rem;
+                margin-bottom: 1px;
+            }
+
+            .flow-initial-agreement p {
+                font-size: 0.65rem;
+            }
+
+            .flow-human-review-container {
+                gap: 3px;
+            }
+
+            .flow-human-row {
+                gap: 8px;
+            }
+
+            .flow-avatar-human {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+            }
+
+            .flow-human-pill {
+                min-width: 0;
+                padding: 7px 12px;
+            }
+
+            .flow-human-pill h3 {
+                font-size: 0.80rem;
+                line-height: 1.2;
+            }
+
+            .flow-human-sub {
+                font-size: 0.68rem;
+            }
+
+            .slide-foot {
+                margin-top: 12px;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                text-align: center;
+            }
+
+            .foot-note {
+                max-width: 100%;
+                font-size: 0.70rem;
+            }
+
+            .slide16-canvas {
+                background: #F4F2EB url('assets/slide_16_clean_hero_canvas.png') no-repeat right 30% / cover !important;
+                padding: 0 !important;
+            }
+
+            .slide16-left {
+                padding: 32px 24px 28px 24px !important;
+                max-width: 100% !important;
+                background: linear-gradient(180deg, rgba(244, 242, 235, 0.96) 0%, rgba(244, 242, 235, 0.90) 65%, rgba(244, 242, 235, 0.80) 100%);
+                min-height: 480px;
+            }
+
+            .slide16-hero-title {
+                font-size: 1.95rem !important;
+            }
+
+            .slide16-hero-desc {
+                font-size: 0.98rem !important;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .flow-top-row {
+                gap: 4px;
+            }
+
+            .flow-agent-box {
+                padding: 17px 4px 6px 4px;
+            }
+
+            .flow-agent-box h3 {
+                font-size: 0.72rem;
+            }
+
+            .flow-agent-box p {
+                font-size: 0.58rem;
+            }
+
+            .flow-avatar-wrapper {
+                width: 32px;
+                height: 32px;
+                top: -16px;
+            }
+
+            .flow-avatar-top {
+                width: 32px;
+                height: 32px;
+            }
+
+            .flow-exchange-center {
+                max-width: 68px;
+                padding: 0 1px;
+            }
+
+            .exchange-title {
+                font-size: 0.60rem;
+            }
+
+            .exchange-sub {
+                font-size: 0.52rem;
+            }
+
+            .flow-initial-agreement {
+                width: 86%;
+                padding: 5px 8px;
+            }
+
+            .flow-human-row {
+                gap: 6px;
+            }
+
+            .flow-avatar-human {
+                width: 30px;
+                height: 30px;
+            }
+
+            .flow-human-pill {
+                padding: 5px 8px;
+            }
+
+            .flow-human-pill h3 {
+                font-size: 0.72rem;
+            }
+
+            .flow-human-sub {
+                font-size: 0.60rem;
+            }
+        }
+
+        /* Factory pitch layouts */
+        .problem-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            align-items: center;
+            gap: 24px;
+        }
+
+        .problem-layout img {
+            display: block;
+            width: 100%;
+            max-height: 330px;
+            object-fit: contain;
+        }
+
+        .factory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .factory-grid.two-up {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .factory-panel {
+            background: var(--canvas-card);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--mint);
+            padding: 18px 20px;
+        }
+
+        .factory-panel.phase-two {
+            border-top-color: var(--primary-purple);
+        }
+
+        .factory-panel h3 {
+            font-size: 1.2rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .factory-panel p,
+        .factory-panel li {
+            color: var(--ink-sec);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .factory-panel ul {
+            padding-left: 18px;
+        }
+
+        .factory-panel li + li {
+            margin-top: 6px;
+        }
+
+        .factory-panel .factory-label {
+            color: var(--mint);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .phase-two .factory-label {
+            color: var(--primary-purple);
+        }
+
+        .factory-panel .factory-metric {
+            color: var(--ink);
+            font-size: clamp(1.8rem, 4vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 1.06;
+            margin-bottom: 12px;
+        }
+
+        .factory-panel .factory-price {
+            color: var(--primary-purple);
+            font-size: clamp(1.15rem, 2.35vw, 1.85rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .factory-callout {
+            background: var(--mint-light);
+            border-left: 3px solid var(--mint);
+            color: var(--ink-sec);
+            font-size: 0.94rem;
+            padding: 10px 15px;
+        }
+
+        .factory-role-list {
+            display: grid;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .factory-role-list li {
+            display: grid;
+            grid-template-columns: 3.3rem minmax(12rem, 1.05fr) minmax(0, 1.55fr);
+            gap: 12px;
+            align-items: baseline;
+            padding: 10px 12px;
+            background: var(--canvas-card);
+            border-bottom: 1px solid var(--line-light);
+        }
+
+        .factory-role-list p {
+            color: var(--ink-sec);
+            font-size: 1rem;
+        }
+
+        .factory-role-id {
+            color: var(--mint);
+            font-size: 0.84rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .factory-panel .lifecycle-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lifecycle-steps b {
+            color: var(--mint);
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+            min-width: 2em;
+        }
+
+        .phase-two .lifecycle-steps b {
+            color: var(--primary-purple);
+        }
+
+        .proof-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .proof-metrics > div {
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+            padding: 14px 18px;
+            background: var(--mint-light);
+            border-top: 3px solid var(--mint);
+        }
+
+        .proof-metrics dt {
+            color: var(--ink-sec);
+            font-size: 0.94rem;
+            line-height: 1.3;
+        }
+
+        .proof-metrics dd {
+            color: var(--ink);
+            font-size: clamp(1.6rem, 4vw, 2.9rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        .deck-table tbody th {
+            background: var(--canvas-card);
+            border-bottom: 1px solid var(--line-light);
+            color: var(--ink);
+            vertical-align: top;
+        }
+
+        .deck-table tbody th a {
+            color: inherit;
+            text-underline-offset: 2px;
+        }
+
+        .deck-table .total-row th {
+            background: var(--lavender-light);
+            border-top: 1.5px solid var(--primary-purple);
+        }
+
+        .factory-budget td:last-child,
+        .factory-budget th:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .foot-note a {
+            color: inherit;
+            text-underline-offset: 2px;
+        }
+
+        .closing-slide .factory-panel {
+            background: var(--dark-card);
+            border-color: var(--dark-border);
+            border-top-color: #4ECCA3;
+            color: var(--dark-text);
+        }
+
+        .closing-slide .factory-panel p {
+            color: var(--dark-muted);
+        }
+
+        .closing-slide .factory-panel .factory-metric {
+            color: #4ECCA3;
+        }
+
+        .closing-contact {
+            color: var(--dark-text);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            text-underline-offset: 4px;
+        }
+
+        @media screen and (max-width: 720px) {
+            .problem-layout,
+            .proof-metrics,
+            .factory-grid,
+            .factory-grid.two-up {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .factory-role-list li {
+                grid-template-columns: 2.5rem minmax(0, 1fr);
+                gap: 4px 9px;
+            }
+
+            .factory-role-list p {
+                grid-column: 2;
+            }
+
+            .factory-panel {
+                padding: 14px;
+            }
+
+            .proof-metrics > div {
+                padding: 10px 14px;
+            }
+        }
+
+        @page {
+            size: 13.333333in 7.5in;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 13.333333in;
+                max-width: none;
+                overflow: visible;
+            }
+            body {
+                background: #0A0D18 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .deck-navbar {
+                display: none !important;
+            }
+            .presentation-deck {
+                margin: 0 !important;
+                padding: 0 !important;
+                gap: 0 !important;
+                max-width: none !important;
+                width: 13.333333in !important;
+            }
+            .slide-canvas {
+                width: 13.333333in !important;
+                height: 7.5in !important;
+                min-height: 7.5in !important;
+                max-height: 7.5in !important;
+                aspect-ratio: auto !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .slide-canvas:last-child {
+                break-after: auto !important;
+                page-break-after: auto !important;
+            }
+            .cover-brand-bottom {
+                position: absolute !important;
+                right: 56px !important;
+                bottom: 28px !important;
+                font-size: 1.15rem !important;
+                font-weight: 700 !important;
+                color: var(--dark-muted) !important;
+                letter-spacing: 0.06em !important;
+                text-transform: uppercase !important;
+                z-index: 5 !important;
+            }
+            .slide16-left {
+                padding: 75px 50px 45px 75px !important;
+            }
+            .slide16-hero-title {
+                font-size: 3.5rem !important;
+                line-height: 1.15 !important;
+                margin-bottom: 28px !important;
+            }
+            .summit-badge {
+                font-size: 1.15rem !important;
+                margin-bottom: 26px !important;
+            }
+            .summit-tag {
+                font-size: 1.05rem !important;
+                padding: 10px 16px !important;
+            }
+            .summit-primary-btn {
+                font-size: 1.25rem !important;
+                padding: 16px 30px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="deck-navbar">
+        <div class="navbar-content">
+            <div class="nav-brand">
+                <div class="brand-left">
+                    <a href="../../index.html" class="hub-link" title="Return to Portal Hub">
+                        <i class="fa-solid fa-arrow-left"></i> Hub
+                    </a>
+                    <span class="deck-badge">Procurement AI</span>
+                    <span class="deck-title-text">Procurement Agentic Factory</span>
+                </div>
+                <div class="brand-downloads">
+                    <a href="Finux-Labs-Procurement-Agentic-Factory-25-Slides.pdf" download class="nav-pill-btn" title="Download the 25-slide pitch PDF">
+                        <i class="fa-solid fa-file-pdf"></i> PDF
+                    </a>
+                    <a href="v1/Finux-Labs-Procurement-AI-Pitch-15-Slides.pdf" download class="nav-pill-btn" title="Download the archived 15-slide PDF">
+                        v1 PDF
+                    </a>
+                    <a href="v1/Finux-Labs-Procurement-AI-Pitch-15-Slides.pptx" download class="nav-pill-btn" title="Download the archived 15-slide PowerPoint">
+                        v1 PPTX
+                    </a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <select class="slide-dropdown" id="slideSelect" aria-label="Jump to slide">
+                    <optgroup label="Product and workflow">
+                        <option value="slide-1">01 · Procurement Agentic Factory</option>
+                        <option value="slide-2">02 · Sourcing problem</option>
+                        <option value="slide-3">03 · Factory vision</option>
+                        <option value="slide-4">04 · Client workflow and shared agents</option>
+                        <option value="slide-5">05 · Two delivery stages</option>
+                        <option value="slide-6">06 · From quote to draft</option>
+                    </optgroup>
+                    <optgroup label="Evidence and validation">
+                        <option value="slide-7">07 · What has been tested</option>
+                        <option value="slide-8">08 · Supplier Cost Explorer</option>
+                        <option value="slide-9">09 · ABC cost illustration</option>
+                        <option value="slide-10">10 · PCB-5410 negotiation test</option>
+                        <option value="slide-11">11 · Draft agreement for review</option>
+                        <option value="slide-12">12 · Finance Decision Intelligence</option>
+                        <option value="slide-13">13 · Workflow validation</option>
+                    </optgroup>
+                    <optgroup label="Agent catalog">
+                        <option value="slide-14">14 · Evaluation &amp; feasibility agents</option>
+                        <option value="slide-15">15 · Negotiation &amp; agreement agents</option>
+                        <option value="slide-16">16 · Planning, discovery &amp; intake agents</option>
+                        <option value="slide-17">17 · Qualification, RFx &amp; quotation agents</option>
+                    </optgroup>
+                    <optgroup label="Commercial plan">
+                        <option value="slide-18">18 · Canadian entry market</option>
+                        <option value="slide-19">19 · Market positioning</option>
+                        <option value="slide-20">20 · Pilot and software pricing</option>
+                        <option value="slide-21">21 · Paid pilot validation</option>
+                        <option value="slide-22">22 · Founder and delivery</option>
+                    </optgroup>
+                    <optgroup label="Funding and next steps">
+                        <option value="slide-23">23 · Stage 1 funding</option>
+                        <option value="slide-24">24 · Stage 2 funding</option>
+                        <option value="slide-25">25 · Investment and design partners</option>
+                    </optgroup>
+                </select>
+                <button class="nav-icon-btn" id="prevSlide" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="slide-counter" id="slideCounter">1 / 25</span>
+                <button class="nav-icon-btn" id="nextSlide" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Deck Container -->
+    <main class="presentation-deck">
+
+        <section class="slide-canvas slide-cover-canvas slide-dark" id="slide-1" data-index="1">
+            <div class="cover-container">
+                <div class="cover-left">
+                    <div>
+                        <h1 class="cover-headline">Procurement<br>Agentic Factory</h1>
+                        <p class="cover-subheadline">We build reusable procurement agents and configure them for each client’s sourcing workflow.</p>
+                    </div>
+                    <div class="cover-meta">
+                        <div class="cover-raise-tag">C$750,000 proposed pre-seed</div>
+                        <div class="cover-date-tag">November 2026</div>
+                    </div>
+                </div>
+                <div class="cover-right-bg" style="background-image: url('assets/slide_1_img_1.png');"></div>
+            </div>
+            <div class="cover-brand-bottom">Finux Labs</div>
+        </section>
+
+        <section class="slide-canvas" id="slide-2" data-index="2">
+            <div class="slide-head">
+                <h2 class="title">A revised quote can restart the sourcing decision</h2>
+                <div class="subtitle">Buyers reconcile unit price, freight, inventory, delivery and payment terms each time an offer changes.</div>
+            </div>
+            <div class="content-body">
+                <div class="problem-layout">
+                    <figure>
+                        <img src="assets/slide_2_img_1.png" alt="Buyer and supplier teams exchange offers and counteroffers.">
+                    </figure>
+                    <div class="steps-stack">
+                        <div class="step-item-card">
+                            <h4>Compare bids on a common basis</h4>
+                            <p>Quotes use different units, pack sizes, service terms and freight assumptions.</p>
+                        </div>
+                        <div class="step-item-card">
+                            <h4>Recalculate when terms change</h4>
+                            <p>A smaller order can free inventory while increasing the number of shipments.</p>
+                        </div>
+                        <div class="step-item-card">
+                            <h4>Explain the final decision</h4>
+                            <p>Buyers and reviewers need the terms, the assumptions and the approvals together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-num">02</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-3" data-index="3">
+            <div class="slide-head">
+                <h2 class="title">Build reusable agents, configure each workflow</h2>
+                <div class="subtitle">The factory delivers agents, workflow templates and the controls that connect them.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid">
+                    <article class="factory-panel">
+                        <h3>Build the agent catalog</h3>
+                        <p>Define each role’s inputs, outputs, allowed actions and human owner. Ship reusable connectors and evaluation cases with it.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Configure the client workflow</h3>
+                        <p>Fit the workflow to the client’s categories, systems, approval limits and contract templates.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Improve from real cases</h3>
+                        <p>Turn recurring exceptions and reviewer corrections into tests for the next release. Keep each client’s records and policies in its own workspace.</p>
+                    </article>
+                </div>
+                <p class="factory-callout"><strong>First product</strong> · A sourcing case that links comparable bids, proposed terms and a review-ready draft agreement.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Design references · <a href="https://ref.gs1.org/architecture/system-architecture/">GS1 System Architecture</a> · <a href="https://a2a-protocol.org/latest/specification/">A2A task and artifact model</a></div>
+                <div class="foot-num">03</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-4" data-index="4">
+            <div class="slide-head">
+                <h2 class="title">The client’s rules govern the workflow</h2>
+                <div class="subtitle">The workflow engine tracks the case, validates each handoff and routes it to the designated owner.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <h3>Shared coordination agents</h3>
+                        <ul>
+                            <li><b>S01</b> Case &amp; Task Coordination</li>
+                            <li><b>S02</b> Knowledge &amp; Evidence Stewardship</li>
+                            <li><b>S03</b> Policy &amp; Authority Review</li>
+                            <li><b>S04</b> Communication &amp; Document Coordination</li>
+                        </ul>
+                    </article>
+                    <article class="factory-panel phase-two">
+                        <h3>Client configuration</h3>
+                        <ul>
+                            <li>Map ERP fields, supplier documents and contract templates.</li>
+                            <li>Set category rules, permitted actions and approval thresholds.</li>
+                            <li>Keep source versions, exceptions and reviewer decisions on the case.</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="factory-callout"><strong>Example</strong> · A payment term outside policy pauses the case for finance review. Drafting resumes with the reviewed terms.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#S01">Procurement Lead support roles</a> · <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1 on evaluation, provenance and oversight</a></div>
+                <div class="foot-num">04</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-5" data-index="5">
+            <div class="slide-head">
+                <h2 class="title">Start with quote evaluation, then build upstream</h2>
+                <div class="subtitle">Two funding stages cover the first nine steps of the Procurement Lead lifecycle.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <p class="factory-label">Stage 1 · A10–A15 · 12 months</p>
+                        <h3>Steps 07–09 · Validate with clients</h3>
+                        <ul class="lifecycle-steps">
+                            <li><b>07</b> Evaluation &amp; feasibility</li>
+                            <li><b>08</b> Negotiation &amp; award</li>
+                            <li><b>09</b> Contracts &amp; obligations, through draft review</li>
+                        </ul>
+                    </article>
+                    <article class="factory-panel phase-two">
+                        <p class="factory-label">Stage 2 · A01–A09 · 18 months</p>
+                        <h3>Steps 01–06 · Extend the workflow</h3>
+                        <ul class="lifecycle-steps">
+                            <li><b>01</b> Demand &amp; supply planning</li>
+                            <li><b>02</b> Opportunity &amp; market discovery</li>
+                            <li><b>03</b> Intake &amp; technical scope</li>
+                            <li><b>04</b> Supplier qualification</li>
+                            <li><b>05</b> RFx &amp; competition</li>
+                            <li><b>06</b> Supplier response &amp; pricing</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="factory-callout">Stage 2 adds the steps that produce eligible, documented offers for Stage 1’s evaluation workflow.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/">Procurement Lead lifecycle and primary role map</a></div>
+                <div class="foot-num">05</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-6" data-index="6">
+            <div class="slide-head">
+                <p class="kicker">Stage 1 workflow</p>
+                <h2 class="title">From supplier quotes to a draft for review</h2>
+                <div class="subtitle">The approval record and source evidence travel with the case at every step.</div>
+            </div>
+            <div class="content-body">
+                <ol class="factory-role-list">
+                    <li><span class="factory-role-id">07</span><strong>Compare the offers</strong><p>Normalize quotes, compare total cost and route technical exceptions for review.</p></li>
+                    <li><span class="factory-role-id">08</span><strong>Prepare proposed terms</strong><p>Exchange offers within separate mandates. Send exceptions to each party’s approver.</p></li>
+                    <li><span class="factory-role-id">09</span><strong>Assemble the draft</strong><p>Put reviewed terms and open issues into the client’s template and route it for review.</p></li>
+                </ol>
+                <p class="factory-callout"><strong>Decision rights</strong> · The buyer authorizes an award. Each party’s authorized signatory controls execution.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-7-title">Procurement Lead · Steps 07–09</a></div>
+                <div class="foot-num">06</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-7" data-index="7">
+            <div class="slide-head">
+                <h2 class="title">What we have tested so far</h2>
+                <div class="subtitle">The first client workflow builds on a cost-model alpha and one buyer–supplier negotiation test.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid">
+                    <article class="factory-panel">
+                        <p class="factory-label">Working alpha</p>
+                        <h3>Supplier Cost Explorer</h3>
+                        <p>Compare annual costs for three illustrative quotes using common demand and service assumptions.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <p class="factory-label">Single test session</p>
+                        <h3>PCB-5410 negotiation</h3>
+                        <p>Buyer and supplier agents negotiated a supply package within separate mandates and routed preliminary terms to human reviewers.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <p class="factory-label">Review artifact</p>
+                        <h3>Draft supply agreement</h3>
+                        <p>The case report includes a preliminary draft with commercial terms, release conditions and an approval record.</p>
+                    </article>
+                </div>
+                <p class="factory-callout"><strong>Stage 1 objective</strong> · Join the pieces in one workflow and measure performance on client cases.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://sourcing-alpha.connextium.xyz">Supplier Cost Explorer alpha</a> · <a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/">PCB-5410 case report</a></div>
+                <div class="foot-num">07</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-8" data-index="8">
+            <div class="slide-head">
+                <h2 class="title">Supplier Cost Explorer</h2>
+                <div class="subtitle">A working alpha for comparing supplier quotes on the same cost assumptions.</div>
+            </div>
+
+            <div class="content-body">
+                <div class="two-column-split">
+                    <div class="app-screenshot-frame">
+                        <img src="assets/slide_5_img_1.jpg" alt="Supplier Cost Explorer Alpha Tool Screenshot">
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px;">
+                            What the alpha does
+                        </div>
+                        <ul class="feature-bullets-list">
+                            <li>Capture buyer demand and supplier terms</li>
+                            <li>Break annual cost into five components</li>
+                            <li>Re-rank bids as assumptions change</li>
+                            <li>Inspect formulas and export the inputs</li>
+                        </ul>
+                        <a href="https://sourcing-alpha.connextium.xyz" target="_blank" rel="noopener" class="pill-action-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> sourcing-alpha.connextium.xyz
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Screenshot from the alpha with illustrative ABC Electronics data in USD.</div>
+                <div class="foot-num">08</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-9" data-index="9">
+            <div class="slide-head">
+                <h2 class="title">Three quotes, three annual cost outcomes</h2>
+                <div class="subtitle">The ABC Electronics illustration compares bids under the same demand and service assumptions.</div>
+            </div>
+
+            <div class="content-body">
+                <div class="chart-container-split">
+                    <div class="bids-chart-card">
+                        <!-- Supplier 3 -->
+                        <div class="chart-row-item">
+                            <span class="chart-row-label">Supplier 3</span>
+                            <div class="stacked-bar-track" title="Supplier 3 modeled annual cost: about $117.9k">
+                                <div class="bar-seg bar-material" style="width: 53.6%;" title="Material: $68,640"></div>
+                                <div class="bar-seg bar-transport" style="width: 35.3%;" title="Transport: $45,240"></div>
+                                <div class="bar-seg bar-ordering" style="width: 2.0%;" title="Ordering: $2,600"></div>
+                                <div class="bar-seg bar-cycle" style="width: 0.3%;" title="Cycle carrying: $436"></div>
+                                <div class="bar-seg bar-safety" style="width: 0.8%;" title="Safety stock: $969"></div>
+                            </div>
+                            <span class="chart-row-total">$117.9k</span>
+                        </div>
+
+                        <!-- Supplier 2 (Lowest) -->
+                        <div class="chart-row-item">
+                            <span class="chart-row-label" style="color: var(--primary-purple); font-weight: 800;">Supplier 2</span>
+                            <div class="stacked-bar-track" style="border: 2px solid var(--primary-purple);" title="Supplier 2 Lowest: $98,777">
+                                <div class="bar-seg bar-material" style="width: 47.8%;" title="Material: $61,152"></div>
+                                <div class="bar-seg bar-transport" style="width: 26.8%;" title="Transport: $34,320"></div>
+                                <div class="bar-seg bar-ordering" style="width: 0.7%;" title="Ordering: $936"></div>
+                                <div class="bar-seg bar-cycle" style="width: 0.8%;" title="Cycle carrying: $1,078"></div>
+                                <div class="bar-seg bar-safety" style="width: 1.0%;" title="Safety stock: $1,291"></div>
+                            </div>
+                            <span class="chart-row-total" style="color: var(--primary-purple); font-weight: 800;">$98.8k</span>
+                        </div>
+
+                        <!-- Supplier 1 -->
+                        <div class="chart-row-item">
+                            <span class="chart-row-label">Supplier 1</span>
+                            <div class="stacked-bar-track" title="Supplier 1 Total: $128,028">
+                                <div class="bar-seg bar-material" style="width: 60.9%;" title="Material: $78,000"></div>
+                                <div class="bar-seg bar-transport" style="width: 35.3%;" title="Transport: $45,240"></div>
+                                <div class="bar-seg bar-ordering" style="width: 3.0%;" title="Ordering: $3,900"></div>
+                                <div class="bar-seg bar-cycle" style="width: 0.3%;" title="Cycle carrying: $330"></div>
+                                <div class="bar-seg bar-safety" style="width: 0.4%;" title="Safety stock: $558"></div>
+                            </div>
+                            <span class="chart-row-total">$128.0k</span>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="chart-legend-row">
+                            <div class="legend-item"><span class="legend-color-box bar-material"></span> Material</div>
+                            <div class="legend-item"><span class="legend-color-box bar-transport"></span> Transport</div>
+                            <div class="legend-item"><span class="legend-color-box bar-ordering"></span> Ordering</div>
+                            <div class="legend-item"><span class="legend-color-box bar-cycle"></span> Cycle carrying</div>
+                            <div class="legend-item"><span class="legend-color-box bar-safety"></span> Safety stock</div>
+                        </div>
+                    </div>
+
+                    <!-- Callouts -->
+                    <div class="chart-stats-callouts">
+                        <div class="stat-badge-group">
+                            <div class="stat-val">US$98,777</div>
+                            <div class="stat-lbl"><strong>Supplier 2</strong><br>lowest modeled annual cost</div>
+                        </div>
+                        <div class="stat-badge-group">
+                            <div class="stat-val iris-color">US$19.1k</div>
+                            <div class="stat-lbl">modeled annual cost gap to Supplier 3. Supplier 2’s terms require more inventory and a longer average lead time.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Illustrative USD costs · 52 weeks · 95% cycle service · <a href="https://finuxlabs.github.io/publish/industry/supplychainprocurement/Supplier_Cost_Assessment_Case_Report.html">ABC Electronics case calculations</a></div>
+                <div class="foot-num">09</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-10" data-index="10">
+            <div class="slide-head">
+                <h2 class="title">PCB-5410 tested bounded negotiation</h2>
+                <div class="subtitle">ABC Electronic and Neo Battery tested an annual supply package for a connector housing.</div>
+            </div>
+            <div class="content-body">
+                <dl class="proof-metrics">
+                    <div><dt>Negotiation rounds</dt><dd>8</dd></div>
+                    <div><dt>Opening quote to agent acceptance</dt><dd>18 min</dd></div>
+                    <div><dt>Opening quote through both managers’ approvals</dt><dd>20 min</dd></div>
+                </dl>
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <h3>What the agents traded</h3>
+                        <p>They considered price alongside release size, lead time and delivery reliability. Each agent applied its own company’s limits.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Where people stepped in</h3>
+                        <p>The case logged two escalations to the buyer’s manager during negotiation. Both managers reviewed and approved the preliminary package.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">One test session on November 21, 2026 · <a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/">PCB-5410 case report</a></div>
+                <div class="foot-num">10</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-11" data-index="11">
+            <div class="slide-head">
+                <h2 class="title">The test produced a draft supply agreement</h2>
+                <div class="subtitle">The PCB-5410 draft carries the negotiated package forward for authorized review.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <table class="deck-table draft-table">
+                        <thead><tr><th scope="col">Term</th><th scope="col">PCB-5410 test draft</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Term and volume</th><td>12 months from Jan 2027 · 78,000 units</td></tr>
+                            <tr><th scope="row">Release size</th><td>5,000 units</td></tr>
+                            <tr><th scope="row">Lead time</th><td>4 weeks · ±0.5 week</td></tr>
+                            <tr><th scope="row">Delivery and payment</th><td>FCA supplier dock · Net 30</td></tr>
+                        </tbody>
+                    </table>
+                    <article class="factory-panel">
+                        <h3>What Stage 1 will deliver</h3>
+                        <p>Populate the client’s approved template, attach evidence for material terms, and flag deviations for the buyer and legal reviewer.</p>
+                    </article>
+                </div>
+                <p class="factory-callout"><strong>Preliminary agreement</strong> · The test recorded both managers’ approvals. Execution requires signatures from both parties.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/#draft-agreement">PCB-5410 draft agreement appendix</a></div>
+                <div class="foot-num">11</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-12" data-index="12">
+            <div class="slide-head">
+                <h2 class="title">Finance Decision Intelligence</h2>
+                <div class="subtitle">A separate finance alpha for cash forecasts and payables.</div>
+            </div>
+
+            <div class="content-body">
+                <div class="two-column-split">
+                    <div class="app-screenshot-frame">
+                        <img src="assets/slide_7_img_1.jpg" alt="Finance Decision Intelligence (FDI) Alpha Tool Screenshot">
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px;">
+                            Finance workspace
+                        </div>
+                        <ul class="feature-bullets-list">
+                            <li>Financial KPIs and reports</li>
+                            <li>Cash forecasts and payables</li>
+                            <li>Validated CSV imports</li>
+                        </ul>
+                        <div class="iris-highlight-box">
+                            Planned integration · Forecast how proposed payment terms and release schedules affect cash before the buyer approves.
+                        </div>
+                        <a href="https://fdi-alpha.connextium.xyz" target="_blank" rel="noopener" class="pill-action-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> fdi-alpha.connextium.xyz
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Guest workspace screenshot with USD demonstration data.</div>
+                <div class="foot-num">12</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-13" data-index="13">
+            <div class="slide-head">
+                <p class="kicker">Stage 1 delivery</p>
+                <h2 class="title">Validate on historical cases before a live pilot</h2>
+                <div class="subtitle">Use historical cases first, then run a bounded pilot under the customer’s existing approval process.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid">
+                    <article class="factory-panel">
+                        <h3>Replay historical cases</h3>
+                        <p>Check extracted terms against source quotes, reproduce cost calculations, and test ambiguous bids and policy exceptions.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Run a reviewed pilot</h3>
+                        <p>Set permissions and escalation limits with both parties. Review proposed terms and approvals on each live case.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Package what can be reused</h3>
+                        <p>Version templates, tests and connectors. Apply the second client’s policies and capture the work needed to configure them.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1 · Testing, provenance and oversight</a></div>
+                <div class="foot-num">13</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-14" data-index="14">
+            <div class="slide-head">
+                <p class="kicker">Stage 1 · Lifecycle step 07</p>
+                <h2 class="title">Evaluation &amp; feasibility agents</h2>
+                <div class="subtitle">Turn supplier submissions into comparable, evidence-backed options</div>
+            </div>
+            <div class="content-body">
+                <ul class="factory-role-list">
+                    <li><span class="factory-role-id">A10</span><strong>Bid Normalization</strong><p>Align units, volumes, freight terms, and exclusions in a bid table linked to the source quotes.</p></li>
+                    <li><span class="factory-role-id">A11</span><strong>Cost &amp; Scenario Evaluation</strong><p>Model total cost and sensitivity to lead time, stock, and order quantities.</p></li>
+                    <li><span class="factory-role-id">A12</span><strong>Technical Compliance &amp; Feasibility</strong><p>Check bids against required specifications and send exceptions to a technical reviewer.</p></li>
+                </ul>
+                <p class="factory-callout"><strong>Handoff to step 08</strong> · A normalized bid record, a cost comparison and any exceptions a technical reviewer needs to resolve.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-7-title">Procurement Lead · Evaluation &amp; feasibility</a></div>
+                <div class="foot-num">14</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-15" data-index="15">
+            <div class="slide-head">
+                <p class="kicker">Stage 1 · Lifecycle steps 08–09</p>
+                <h2 class="title">Negotiation &amp; agreement agents</h2>
+                <div class="subtitle">Carry the evaluated bid into proposed terms and a draft for authorized review</div>
+            </div>
+            <div class="content-body">
+                <ul class="factory-role-list">
+                    <li><span class="factory-role-id">A13</span><strong>Buyer Negotiation</strong><p><b>08</b> · Prepare offers within the buyer’s mandate and route proposed terms to the buyer’s approver.</p></li>
+                    <li><span class="factory-role-id">A14</span><strong>Supplier Negotiation</strong><p><b>08</b> · Prepare counteroffers within supplier-approved price, capacity, and delivery limits.</p></li>
+                    <li><span class="factory-role-id">A15</span><strong>Contract &amp; Obligation</strong><p><b>09</b> · Draft the agreement from reviewed terms and flag deviations, approvals, and obligations.</p></li>
+                </ul>
+                <p class="factory-callout"><strong>Handoff for review</strong> · Proposed terms, a draft, unresolved deviations and a record of approval decisions.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-8-title">Role map</a> · <a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/">PCB-5410 test case</a></div>
+                <div class="foot-num">15</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-16" data-index="16">
+            <div class="slide-head">
+                <p class="kicker">Stage 2 · Lifecycle steps 01–03</p>
+                <h2 class="title">Planning, discovery &amp; intake agents</h2>
+                <div class="subtitle">Create an approved sourcing brief from demand, market signals, and the client’s technical requirements</div>
+            </div>
+            <div class="content-body">
+                <ul class="factory-role-list">
+                    <li><span class="factory-role-id">A01</span><strong>Demand Planning</strong><p><b>01</b> · Forecast requirements and flag changes for the demand planner.</p></li>
+                    <li><span class="factory-role-id">A02</span><strong>Inventory &amp; Supply Planning</strong><p><b>01</b> · Identify shortages and compare replenishment options.</p></li>
+                    <li><span class="factory-role-id">A03</span><strong>Market &amp; Opportunity Intelligence</strong><p><b>02</b> · Surface supplier-market signals and sourcing opportunities.</p></li>
+                    <li><span class="factory-role-id">A04</span><strong>Intake &amp; Scope Clarification</strong><p><b>03</b> · Collect missing inputs and assemble a brief for approval.</p></li>
+                    <li><span class="factory-role-id">A05</span><strong>Technical Requirements</strong><p><b>03</b> · Prepare a specification and testable acceptance criteria.</p></li>
+                </ul>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-1-title">Procurement Lead · Demand planning through technical scope</a></div>
+                <div class="foot-num">16</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-17" data-index="17">
+            <div class="slide-head">
+                <p class="kicker">Stage 2 · Lifecycle steps 04–06</p>
+                <h2 class="title">Supplier qualification, RFx &amp; pricing agents</h2>
+                <div class="subtitle">Find eligible suppliers, run a sourcing event, and collect documented offers for evaluation</div>
+            </div>
+            <div class="content-body">
+                <ul class="factory-role-list">
+                    <li><span class="factory-role-id">A06</span><strong>Supplier Discovery</strong><p><b>04</b> · Prepare a supplier longlist with capability evidence.</p></li>
+                    <li><span class="factory-role-id">A07</span><strong>Supplier Qualification &amp; Risk</strong><p><b>04</b> · Check eligibility and flag risks for the buyer’s review.</p></li>
+                    <li><span class="factory-role-id">A08</span><strong>RFx &amp; Sourcing Coordination</strong><p><b>05</b> · Prepare the request, track responses, and maintain the event record.</p></li>
+                    <li><span class="factory-role-id">A09</span><strong>Proposal &amp; Quotation</strong><p><b>06</b> · Assemble a supplier-side proposal with pricing and terms for review before submission.</p></li>
+                </ul>
+                <p class="factory-callout">Reviewed offers feed directly into the Step 07 bid normalization and evaluation workflow.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-4-title">Procurement Lead · Supplier qualification through pricing</a></div>
+                <div class="foot-num">17</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-18" data-index="18">
+            <div class="slide-head">
+                <h2 class="title">Start with repeat sourcing at Canadian SMEs</h2>
+                <div class="subtitle">Target manufacturers and wholesalers with 20–499 employees that routinely compare bids for purchased materials.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <p class="factory-metric">85,785</p>
+                        <h3>Canadian manufacturing and wholesale employers with 1–499 employees</h3>
+                        <p>46,793 manufacturing · 38,992 wholesale</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>What qualifies a pilot account</h3>
+                        <ul>
+                            <li>A recurring category with multiple quotes and meaningful cost or delivery trade-offs.</li>
+                            <li>A buyer who can share prior cases and an interested supplier.</li>
+                            <li>A manager who can approve the pilot and compare case results with a baseline.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Industry counts cover the broader employer population. The pilot profile narrows the entry market. <a href="https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025">ISED, December 2024, Table 3</a></div>
+                <div class="foot-num">18</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-19" data-index="19">
+            <div class="slide-head">
+                <h2 class="title">A focused entry alongside established sourcing tools</h2>
+                <div class="subtitle">The first offer is a client-specific workflow for evaluating quotes, reviewing terms and assembling a draft.</div>
+            </div>
+            <div class="content-body">
+                <div class="table-responsive">
+                    <table class="deck-table positioning-table">
+                        <thead><tr><th scope="col">Option</th><th scope="col">Where teams use it</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Spreadsheets and email</th><td>Build ad hoc comparisons and coordinate offers across existing files and inboxes.</td></tr>
+                            <tr><th scope="row"><a href="https://www.sap.com/products/spend-management/ariba-sourcing.html">SAP Ariba Sourcing</a></th><td>Manage sourcing events and connect workflows across a broader spend platform.</td></tr>
+                            <tr><th scope="row"><a href="https://www.fairmarkit.com/platform/platform-overview">Fairmarkit</a></th><td>Automate sourcing from intake and RFx through bid analysis and award.</td></tr>
+                            <tr class="total-row"><th scope="row">Finux Labs’ entry</th><td>Prove a one-category workflow that ties cost calculations, negotiated terms and client approvals to a draft agreement.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-num">19</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-20" data-index="20">
+            <div class="slide-head">
+                <h2 class="title">A paid pilot leads into software and implementation</h2>
+                <div class="subtitle">Validate willingness to pay, then measure the cost of configuring the next client.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid">
+                    <article class="factory-panel">
+                        <h3>Paid pilot</h3>
+                        <p class="factory-price">US$1,200</p>
+                        <p>Test an eight-week engagement for one category with a baseline and end-of-pilot review.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Workspace subscription</h3>
+                        <p class="factory-price">US$1,500 / year</p>
+                        <p>Test an annual plan and a US$150 monthly option after the pilot.</p>
+                    </article>
+                    <article class="factory-panel phase-two">
+                        <h3>Client implementation</h3>
+                        <p class="factory-price">Scoped fee</p>
+                        <p>Price the work to map data, connect systems and configure approval rules and templates.</p>
+                    </article>
+                </div>
+                <p class="factory-callout">Track setup and support hours per client before setting an implementation price or adding usage fees.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Commercial pricing hypotheses in USD. Funding budgets are in CAD.</div>
+                <div class="foot-num">20</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-21" data-index="21">
+            <div class="slide-head">
+                <h2 class="title">Two paid pilots decide whether to expand</h2>
+                <div class="subtitle">Target two measured pilots by month 12 and a third by month 18.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <h3>Run a comparable case</h3>
+                        <p>Choose one category, a buyer, a willing supplier and a designated reviewer. Agree on baseline cases and test the same work under the pilot workflow.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Measure the work and the controls</h3>
+                        <ul>
+                            <li>Buyer handling time and total elapsed time per case</li>
+                            <li>Material quote corrections and negotiation rounds</li>
+                            <li>Approval coverage and time to configure the second client</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="factory-callout">Advance after two measured paid pilots, a repeatable second deployment and a decision record for every required approval.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-num">21</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-22" data-index="22">
+            <div class="slide-head">
+                <h2 class="title">Founder-led delivery with procurement and engineering support</h2>
+                <div class="subtitle">Ju He (Terence) · Founder, Finux Labs · Vancouver, B.C.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <p class="factory-metric">10+ years</p>
+                        <h3>Enterprise integration experience</h3>
+                        <p>Application development and systems integration across banking, supply chain finance, insurance and e-commerce.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Stage 1 delivery plan</h3>
+                        <p>Combine founder-led product and pilot work with engineering, procurement workflow design, and implementation capacity.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-num">22</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-23" data-index="23">
+            <div class="slide-head">
+                <p class="kicker">Stage 1 · Pre-seed</p>
+                <h2 class="title">Fund the first client workflow</h2>
+                <div class="subtitle">Build and validate A10–A15 across evaluation, negotiation, and draft agreement review</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <p class="factory-metric">C$750,000</p>
+                        <h3>12 months · C$62,500 per month</h3>
+                        <p>About four full-time equivalents across engineering, procurement workflows, and pilot delivery.</p>
+                    </article>
+                    <table class="deck-table factory-budget">
+                        <thead><tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr></thead>
+                        <tbody>
+                            <tr><td>Team and payroll costs</td><td>$540,000</td></tr>
+                            <tr><td>Cloud, models and integrations</td><td>$90,000</td></tr>
+                            <tr><td>Pilot delivery, security and review</td><td>$75,000</td></tr>
+                            <tr><td>Reserve</td><td>$45,000</td></tr>
+                            <tr class="total-row"><td>Total</td><td>$750,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="factory-callout"><strong>Gate</strong> · Two paid pilots measured against client baselines, a repeatable second deployment, and a recorded decision for every action that requires approval.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Planning estimate · About C$135k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-num">23</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas" id="slide-24" data-index="24">
+            <div class="slide-head">
+                <p class="kicker">Stage 2 · Seed</p>
+                <h2 class="title">Fund upstream agents and repeat deployments</h2>
+                <div class="subtitle">Add A01–A09 to cover lifecycle steps 01–06 and connect the full 01–09 workflow</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel phase-two">
+                        <p class="factory-metric">C$2.5 million</p>
+                        <h3>18 months · About C$139,000 per month</h3>
+                        <p>About eight full-time equivalents across agent engineering, integrations, evaluation, and client implementation.</p>
+                    </article>
+                    <table class="deck-table factory-budget">
+                        <thead><tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr></thead>
+                        <tbody>
+                            <tr><td>Team and payroll costs</td><td>$1,650,000</td></tr>
+                            <tr><td>Cloud, models and connectors</td><td>$350,000</td></tr>
+                            <tr><td>Client deployment and assurance</td><td>$300,000</td></tr>
+                            <tr><td>Reserve</td><td>$200,000</td></tr>
+                            <tr class="total-row"><td>Total</td><td>$2,500,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="factory-callout"><strong>Targets</strong> · Five active client deployments, one template reused across at least two clients, and tracked configuration time per deployment.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Conditional on Stage 1 results · About C$137.5k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-num">24</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas slide-dark closing-slide" id="slide-25" data-index="25">
+            <div class="slide-head">
+                <h2 class="title">Build the first client workflow with Finux Labs</h2>
+                <div class="subtitle">Take sourcing from comparable quotes to reviewed terms and a draft agreement.</div>
+            </div>
+            <div class="content-body">
+                <div class="factory-grid two-up">
+                    <article class="factory-panel">
+                        <h3>Pre-seed investors</h3>
+                        <p class="factory-metric">C$750,000</p>
+                        <p>Fund a 12-month build and two measured client pilots across lifecycle steps 07–09.</p>
+                    </article>
+                    <article class="factory-panel">
+                        <h3>Buyer and supplier design partners</h3>
+                        <p>Bring a repeat sourcing category, sample quotes and a reviewer. We’ll scope a pilot and agree on how to measure it.</p>
+                    </article>
+                </div>
+                <a href="mailto:juhe.terence@gmail.com" class="closing-contact">Ju He (Terence) · juhe.terence@gmail.com</a>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/">Procurement Lead</a></div>
+                <div class="foot-num">25</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Navigation Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('.slide-canvas'));
+            const navbar = document.querySelector('.deck-navbar');
+            const select = document.getElementById('slideSelect');
+            const counter = document.getElementById('slideCounter');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const totalSlides = slides.length;
+
+            let currentSlideIndex = 1;
+
+            function readingOffset() {
+                return navbar.getBoundingClientRect().height + 12;
+            }
+
+            function syncControlsToScroll() {
+                const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+                const readingLine = readingOffset() + 1;
+                const nextSlideIndex = slides.findIndex(slide => slide.getBoundingClientRect().top > readingLine);
+                const visibleIndex = nextSlideIndex === -1 ? totalSlides : Math.max(1, nextSlideIndex);
+                updateControls(atEnd ? totalSlides : visibleIndex);
+            }
+
+            function updateControls(idx) {
+                currentSlideIndex = idx;
+                if (counter) counter.textContent = `${idx} / ${totalSlides}`;
+                if (select) select.value = `slide-${idx}`;
+            }
+
+            let scrollFrame = 0;
+            function scheduleScrollSync() {
+                if (scrollFrame) return;
+                scrollFrame = requestAnimationFrame(() => {
+                    scrollFrame = 0;
+                    syncControlsToScroll();
+                });
+            }
+
+            window.addEventListener('scroll', scheduleScrollSync, { passive: true });
+            window.addEventListener('resize', scheduleScrollSync);
+
+            function scrollToSlide(idx, behavior = 'smooth') {
+                const slideIndex = Math.min(totalSlides, Math.max(1, idx));
+                const target = slides[slideIndex - 1];
+                window.scrollTo({
+                    top: window.scrollY + target.getBoundingClientRect().top - readingOffset(),
+                    behavior
+                });
+            }
+
+            if (select) {
+                select.addEventListener('change', () => {
+                    scrollToSlide(select.selectedIndex + 1, 'instant');
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    scrollToSlide(currentSlideIndex - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    scrollToSlide(currentSlideIndex + 1);
+                });
+            }
+
+            // Keyboard navigation
+            window.addEventListener('keydown', (e) => {
+                if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    scrollToSlide(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    scrollToSlide(currentSlideIndex - 1);
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    scrollToSlide(1, 'instant');
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    scrollToSlide(totalSlides, 'instant');
+                }
+            });
+
+            // Auto-scroll on initial load for URL hash or ?slide= parameter
+            const slideParam = new URLSearchParams(window.location.search).get('slide');
+            const requestedSlide = slideParam || window.location.hash.match(/^#slide-(\d+)$/)?.[1];
+            const initialSlide = Number(requestedSlide);
+            if (Number.isInteger(initialSlide) && initialSlide >= 1 && initialSlide <= totalSlides) {
+                scrollToSlide(initialSlide, 'instant');
+            }
+            syncControlsToScroll();
+        });
+    </script>
+</body>
+</html>

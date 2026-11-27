@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finux Labs — Agentic Negotiator, Procurement AI (16 Slides)</title>
-    <meta name="description" content="Finux Labs Pitch Deck — 16 Slides | Agentic Negotiator, Procurement AI. Procurement AI in AI Summit Vancouver 2026. US$220,000 Pre-seed.">
+    <title>Finux Labs — Procurement AI and Agentic Factory (23 Slides)</title>
+    <meta name="description" content="Finux Labs' 23-slide procurement AI pitch and Agentic Factory development plan for lifecycle steps 01–09, with Seeding 1 and Seeding 2 budgets.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@
         }
 
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100vw;
         }
 
@@ -507,6 +507,7 @@
         .cover-left {
             padding: 68px 45px 36px 72px;
             display: flex;
+            flex: 0 0 52%;
             flex-direction: column;
             justify-content: space-between;
             z-index: 2;
@@ -540,6 +541,32 @@
             line-height: 1.15;
             letter-spacing: -0.02em;
             margin-bottom: 18px;
+        }
+
+        .cover-journey {
+            display: block;
+            font-size: 0.82em;
+            margin-top: 9px;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+        }
+
+        .cover-negotiator {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+        }
+
+        .cover-destination {
+            display: block;
+            margin-top: 6px;
+        }
+
+        .cover-factory {
+            font-family: Manrope, var(--font-main);
+            font-size: clamp(1.3em, 4.2vw, 3.45rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
         }
 
         .cover-subheadline {
@@ -729,7 +756,7 @@
             padding: 10px;
         }
 
-        @media (max-width: 600px) {
+        @media screen and (max-width: 600px) {
             #slide-3 .steps-stack {
                 grid-template-columns: 1fr;
             }
@@ -768,7 +795,7 @@
             height: auto;
         }
 
-        @media (max-width: 880px) {
+        @media screen and (max-width: 880px) {
             .decision-assistant-layout,
             .outcome-space-layout {
                 grid-template-columns: 1fr;
@@ -776,7 +803,7 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media screen and (max-width: 600px) {
             #slide-4 .process-cards-grid {
                 grid-template-columns: 1fr;
             }
@@ -1293,7 +1320,7 @@
             font-size: 0.8rem;
         }
 
-        @media (max-width: 880px) {
+        @media screen and (max-width: 880px) {
             .delegation-evidence-layout {
                 grid-template-columns: 1fr;
                 gap: 20px;
@@ -1304,7 +1331,7 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media screen and (max-width: 600px) {
             #slide-6 .arch-grid-container {
                 grid-template-columns: 1fr;
             }
@@ -1466,13 +1493,21 @@
             background: var(--slate-primary-hover);
         }
 
-        /* ==================== SLIDE 15 (SLIDE 16 THEME & USE OF FUNDS) ==================== */
-        .slide15-split {
+        /* Funding slides */
+        .funding-split {
             display: grid;
             grid-template-columns: 0.85fr 1.15fr;
             gap: 32px;
             align-items: start;
             width: 100%;
+        }
+
+        .funding-split .giant-metric-number {
+            color: var(--primary-purple);
+        }
+
+        .seeding-slide .giant-metric-number {
+            font-size: clamp(1.9rem, 4vw, 3.5rem);
         }
 
         .dark-highlight-box {
@@ -1487,19 +1522,19 @@
             margin-top: 14px;
         }
 
-        .slide15-table {
+        .funding-table {
             width: 100% !important;
             min-width: 0 !important;
             table-layout: auto;
         }
 
-        .slide15-table th,
-        .slide15-table td {
+        .funding-table th,
+        .funding-table td {
             padding: 10px 14px;
         }
 
-        .slide15-table th:last-child,
-        .slide15-table td:last-child {
+        .funding-table th:last-child,
+        .funding-table td:last-child {
             text-align: right;
             white-space: nowrap;
             width: 110px;
@@ -1678,7 +1713,7 @@
         }
 
         /* ==================== RESPONSIVE MEDIA QUERIES ==================== */
-        @media (max-width: 880px) {
+        @media screen and (max-width: 880px) {
             .deck-navbar {
                 padding: 8px 12px;
             }
@@ -1770,7 +1805,7 @@
             .two-column,
             .two-column-split,
             .slide14-layout-grid,
-            .slide15-split,
+            .funding-split,
             .chart-container-split {
                 width: 100% !important;
                 max-width: 100% !important;
@@ -1785,13 +1820,13 @@
                 height: 160px;
             }
 
-            .slide15-table th,
-            .slide15-table td {
+            .funding-table th,
+            .funding-table td {
                 padding: 8px 12px;
             }
 
-            .slide15-table th:last-child,
-            .slide15-table td:last-child {
+            .funding-table th:last-child,
+            .funding-table td:last-child {
                 width: 90px;
                 padding-right: 12px;
             }
@@ -1949,7 +1984,7 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media screen and (max-width: 600px) {
             html {
                 scroll-padding-top: 92px;
             }
@@ -2133,8 +2168,8 @@
                 font-size: 0.78rem;
             }
 
-            .slide15-table th:last-child,
-            .slide15-table td:last-child {
+            .funding-table th:last-child,
+            .funding-table td:last-child {
                 width: 75px;
                 padding-right: 8px;
             }
@@ -2283,7 +2318,7 @@
             }
         }
 
-        @media (max-width: 360px) {
+        @media screen and (max-width: 360px) {
             .flow-top-row {
                 gap: 4px;
             }
@@ -2351,18 +2386,236 @@
             }
         }
 
+        /* Procurement Agentic Factory diagrams */
+        .growth-slide .content-body {
+            gap: 10px;
+        }
+
+        .growth-map img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .growth-map-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 16px;
+            margin-top: 5px;
+            font-size: 0.82rem;
+        }
+
+        .growth-map-links nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+        }
+
+        .growth-map-links a,
+        .growth-map-details summary {
+            color: var(--mint);
+            font-weight: 700;
+            text-underline-offset: 2px;
+        }
+
+        .growth-map-details summary {
+            width: fit-content;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .growth-map-details .growth-flow {
+            margin-top: 8px;
+        }
+
+        .growth-flow {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            list-style: none;
+        }
+
+        .growth-flow > li {
+            position: relative;
+            display: flex;
+            min-width: 0;
+        }
+
+        .growth-flow > li:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 30px;
+            transform: translateY(-50%);
+            color: var(--mint);
+            font-size: 1.35rem;
+            text-align: center;
+        }
+
+        .growth-node {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px 16px;
+            background: var(--canvas-card);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--slate-primary);
+            color: var(--ink);
+        }
+
+        a.growth-node {
+            text-decoration: none;
+        }
+
+        a.growth-node:hover,
+        a.growth-node:focus-visible {
+            border-color: var(--mint);
+            background: var(--mint-light);
+        }
+
+        .growth-node.first-build {
+            border-top-color: var(--mint);
+            background: var(--mint-light);
+        }
+
+        .growth-node h3 {
+            font-size: 1.12rem;
+            line-height: 1.2;
+        }
+
+        .growth-label,
+        .growth-id {
+            font-size: 0.78rem;
+            color: var(--mint);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .growth-label {
+            text-transform: uppercase;
+            letter-spacing: 0.055em;
+        }
+
+        .growth-list {
+            list-style: none;
+            display: grid;
+            gap: 6px;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .growth-role {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            color: var(--ink);
+            text-decoration-color: var(--line);
+            text-underline-offset: 2px;
+        }
+
+        .growth-role:hover {
+            color: var(--mint);
+            text-decoration-color: currentColor;
+        }
+
+        .growth-id {
+            min-width: 2.45rem;
+            flex-shrink: 0;
+        }
+
+        .growth-handoff {
+            margin-top: auto;
+            padding-top: 9px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-sec);
+            font-size: 0.86rem;
+            line-height: 1.3;
+        }
+
+        .growth-checkpoint {
+            padding: 10px 14px;
+            border-left: 3px solid var(--mint);
+            background: var(--mint-light);
+            color: var(--ink-sec);
+            font-size: 0.94rem;
+        }
+
+        .growth-checkpoint a {
+            color: var(--mint);
+        }
+
+        .foot-note a {
+            color: inherit;
+            text-underline-offset: 2px;
+        }
+
+        @media screen and (min-width: 881px) and (max-width: 1120px) {
+            .growth-slide {
+                min-height: 600px;
+            }
+
+            #slide-2,
+            #slide-14 {
+                aspect-ratio: auto;
+            }
+
+            #slide-2 .content-body,
+            #slide-14 .content-body {
+                flex-basis: auto;
+            }
+        }
+
+        @media screen {
+            .growth-slide {
+                aspect-ratio: auto;
+            }
+
+            .growth-slide .content-body {
+                flex: 1 0 auto;
+            }
+        }
+
+        @media screen and (max-width: 720px) {
+            .growth-flow {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .growth-flow > li:not(:last-child)::after {
+                content: "↓";
+                top: 100%;
+                left: 50%;
+                height: 24px;
+                line-height: 24px;
+                transform: translateX(-50%);
+            }
+        }
+
         @page {
             size: 13.333333in 7.5in;
             margin: 0;
         }
 
         @media print {
+            html, body {
+                width: 13.333333in;
+                max-width: none;
+                overflow: visible;
+            }
             body {
                 background: #0A0D18 !important;
                 padding: 0 !important;
                 margin: 0 !important;
             }
             .deck-navbar {
+                display: none !important;
+            }
+            .growth-map-links,
+            .growth-map-details {
                 display: none !important;
             }
             .presentation-deck {
@@ -2388,6 +2641,10 @@
                 box-sizing: border-box !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+            }
+            .slide-canvas:last-child {
+                break-after: auto !important;
+                page-break-after: auto !important;
             }
             .cover-brand-bottom {
                 position: absolute !important;
@@ -2434,14 +2691,11 @@
                         <i class="fa-solid fa-arrow-left"></i> Hub
                     </a>
                     <span class="deck-badge">Procurement AI</span>
-                    <span class="deck-title-text">Agentic Negotiator, Procurement AI (16 Slides)</span>
+                    <span class="deck-title-text">Procurement AI and Agentic Factory</span>
                 </div>
                 <div class="brand-downloads">
-                    <a href="Finux-Labs-Procurement-AI-Pitch-15-Slides.pptx" download class="nav-pill-btn" title="Download PPTX">
-                        <i class="fa-solid fa-file-powerpoint"></i> PPTX
-                    </a>
-                    <a href="Finux-Labs-Procurement-AI-Pitch-15-Slides.pdf" download class="nav-pill-btn" title="Download PDF">
-                        <i class="fa-solid fa-file-pdf"></i> PDF
+                    <a href="Finux-Labs-Procurement-AI-Factory-Growth-21-Slides.pdf" download class="nav-pill-btn" title="Download the 21-slide pitch PDF">
+                        <i class="fa-solid fa-file-pdf"></i> 21-slide PDF
                     </a>
                 </div>
             </div>
@@ -2462,10 +2716,17 @@
                     <option value="slide-13">13: Paid Pilot Validation</option>
                     <option value="slide-14">14: Founder & Execution</option>
                     <option value="slide-15">15: 18-Month Plan</option>
-                    <option value="slide-16">16: AI Summit Vancouver 2026</option>
+                    <option value="slide-16">16: Growth of the Procurement Agentic Factory</option>
+                    <option value="slide-17">17: Build First · Evaluation to Draft</option>
+                    <option value="slide-18">18: Extend · Qualification to Quotation</option>
+                    <option value="slide-19">19: Extend · Planning to Sourcing Brief</option>
+                    <option value="slide-20">20: Shared Workflow &amp; Client Configuration</option>
+                    <option value="slide-21">21: AI Summit Vancouver 2026</option>
+                    <option value="slide-22">22: Seeding 1</option>
+                    <option value="slide-23">23: Seeding 2</option>
                 </select>
                 <button class="nav-icon-btn" id="prevSlide" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
-                <span class="slide-counter" id="slideCounter">1 / 16</span>
+                <span class="slide-counter" id="slideCounter">1 / 23</span>
                 <button class="nav-icon-btn" id="nextSlide" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
         </div>
@@ -2479,11 +2740,11 @@
             <div class="cover-container">
                 <div class="cover-left">
                     <div>
-                        <h1 class="cover-headline"><span style="white-space: nowrap;">Procurement <span class="summit-mark">a<span>i</span></span>,</span><br><span style="white-space: nowrap;">Agentic Negotiator</span></h1>
+                        <h1 class="cover-headline"><span style="white-space: nowrap;">Procurement <span class="summit-mark">a<span>i</span></span>,</span><span class="cover-journey">from <span class="cover-negotiator">Agent Negotiator</span>/<wbr>Requistion Session <span class="cover-destination">to <span class="cover-factory">Agentic Factory</span></span></span></h1>
                         <p class="cover-subheadline">Supplier cost assessment and Sourcing</p>
                     </div>
                     <div class="cover-meta">
-                        <div class="cover-raise-tag">US$220,000 Pre-seed</div>
+                        <div class="cover-raise-tag">C$220,000 Pre-seed</div>
                         <div class="cover-date-tag">October 2026</div>
                     </div>
                 </div>
@@ -3165,26 +3426,26 @@
         <!-- ==================== SLIDE 15 (SLIDE 16 THEME) ==================== -->
         <section class="slide-canvas" id="slide-15" data-index="15">
             <div class="slide-head">
-                <h2 class="title">An 18-month plan for US$220,000</h2>
+                <h2 class="title">An 18-month plan for C$220,000</h2>
                 <div class="subtitle">An 18-month Pre-seed plan for agent-assisted negotiation and three paid Canadian pilots</div>
             </div>
 
             <div class="content-body">
-                <div class="slide15-split">
+                <div class="funding-split">
                     <div class="large-stat-card">
-                        <div class="giant-metric-number" style="color: var(--primary-purple);">US$220k</div>
-                        <div class="stat-desc-lead">18 months · <span style="color: var(--muted);">≈US$12,200 monthly budget</span></div>
+                        <div class="giant-metric-number">C$220k</div>
+                        <div class="stat-desc-lead">18 months · <span style="color: var(--muted);">≈C$12,200 monthly budget</span></div>
                         <div class="dark-highlight-box">
                             Target: three paid pilots and initial recurring revenue.
                         </div>
                     </div>
 
                     <div class="table-responsive">
-                        <table class="deck-table slide15-table">
+                        <table class="deck-table funding-table">
                             <thead>
                                 <tr>
                                     <th>Use of funds</th>
-                                    <th style="text-align: right;">US$</th>
+                                    <th style="text-align: right;">C$</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -3229,8 +3490,313 @@
             </div>
         </section>
 
-        <!-- ==================== SLIDE 16 (ANNOUNCEMENT) ==================== -->
-        <section class="slide-canvas slide16-canvas" id="slide-16" data-index="16">
+        <!-- Procurement Agentic Factory growth and development plan -->
+        <section class="slide-canvas growth-slide" id="slide-16" data-index="16">
+            <div class="slide-head">
+                <h2 class="title">Growth of the Procurement Agentic Factory</h2>
+                <div class="subtitle">The arrows show lifecycle order.</div>
+            </div>
+            <div class="content-body">
+                <figure class="growth-map">
+                    <img src="assets/agent-maps/agent-map-01-09.png" width="2240" height="760" alt="Lifecycle overview with three groups: planning and intake (01–03, A01–A05), supplier sourcing (04–06, A06–A09), and evaluation through draft agreement (07–09, A10–A15).">
+                    <figcaption class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-01-09.png" target="_blank" rel="noopener">Open full-size map</a>
+                        <nav aria-label="Open a lifecycle slice">
+                            <a href="#slide-19">Steps 01–03</a>
+                            <a href="#slide-18">Steps 04–06</a>
+                            <a href="#slide-17">Steps 07–09</a>
+                        </nav>
+                    </figcaption>
+                </figure>
+                <details class="growth-map-details">
+                    <summary>Linked roles and handoffs</summary>
+                    <ol class="growth-flow" aria-label="Workflow sequence">
+                        <li>
+                            <a class="growth-node" href="#slide-19">
+                                <p class="growth-label">Build stage 2 · Release B</p>
+                                <h3>Plan the need</h3>
+                                <ul class="growth-list">
+                                    <li><span class="growth-id">01</span> Demand &amp; supply planning</li>
+                                    <li><span class="growth-id">02</span> Opportunity &amp; market discovery</li>
+                                    <li><span class="growth-id">03</span> Intake &amp; technical scope</li>
+                                </ul>
+                                <p class="growth-handoff">A01–A05 · Approved sourcing brief</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="growth-node" href="#slide-18">
+                                <p class="growth-label">Build stage 2 · Release A</p>
+                                <h3>Qualify and collect offers</h3>
+                                <ul class="growth-list">
+                                    <li><span class="growth-id">04</span> Supplier qualification</li>
+                                    <li><span class="growth-id">05</span> RFx &amp; competition</li>
+                                    <li><span class="growth-id">06</span> Supplier response &amp; pricing</li>
+                                </ul>
+                                <p class="growth-handoff">A06–A09 · Reviewed supplier quotes</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="growth-node first-build" href="#slide-17">
+                                <p class="growth-label">Build stage 1 · Start here</p>
+                                <h3>Evaluate and reach draft terms</h3>
+                                <ul class="growth-list">
+                                    <li><span class="growth-id">07</span> Evaluation &amp; feasibility</li>
+                                    <li><span class="growth-id">08</span> Negotiation &amp; award</li>
+                                    <li><span class="growth-id">09</span> Contracts &amp; obligations</li>
+                                </ul>
+                                <p class="growth-handoff">A10–A15 · Draft agreement for review</p>
+                            </a>
+                        </li>
+                    </ol>
+                </details>
+                <p class="growth-checkpoint"><strong>Factory model</strong> · Reuse agent roles and handoffs. Configure each client’s category rules, source systems and approval workflow.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#axis-title" target="_blank" rel="noopener">Procurement lifecycle · agent cohesion map</a></div>
+                <div class="foot-num">16</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas growth-slide" id="slide-17" data-index="17">
+            <div class="slide-head">
+                <p class="kicker">Build stage 1 · Steps 07–09</p>
+                <h2 class="title">Build the workflow from bid to draft agreement</h2>
+                <div class="subtitle">Use the Cost Explorer alpha and the Requistion negotiation test to build a client pilot.</div>
+            </div>
+            <div class="content-body">
+                <figure class="growth-map">
+                    <img src="assets/agent-maps/agent-map-07-09.png" width="2240" height="760" alt="A10–A12 evaluate bids, A13 and A14 negotiate within separate mandates, and A15 prepares a draft agreement for authorized review. The map lists human decisions and handoffs.">
+                    <figcaption class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-07-09.png" target="_blank" rel="noopener">Open full-size map</a>
+                    </figcaption>
+                </figure>
+                <details class="growth-map-details">
+                    <summary>Linked roles and handoffs</summary>
+                    <ol class="growth-flow" aria-label="Workflow sequence">
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 07</p>
+                                <h3>Evaluation &amp; feasibility</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A10" target="_blank" rel="noopener"><span class="growth-id">A10</span>Bid Normalization</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A11" target="_blank" rel="noopener"><span class="growth-id">A11</span>Cost &amp; Scenario Evaluation</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A12" target="_blank" rel="noopener"><span class="growth-id">A12</span>Technical Compliance &amp; Feasibility</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Comparable bids, cost scenarios and technical exceptions.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 08</p>
+                                <h3>Negotiation &amp; award</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A13" target="_blank" rel="noopener"><span class="growth-id">A13</span>Buyer Negotiation</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A14" target="_blank" rel="noopener"><span class="growth-id">A14</span>Supplier Negotiation</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Proposed terms and a human award decision. Each party sets its own limits.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 09</p>
+                                <h3>Contracts &amp; obligations</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A15" target="_blank" rel="noopener"><span class="growth-id">A15</span>Contract &amp; Obligation</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Draft agreement, clause deviations and a review record.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </details>
+                <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Run a full quote-to-draft case with source evidence and recorded reviewer decisions. Send revised terms back through cost and feasibility checks.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-7-title" target="_blank" rel="noopener">Steps 07–09</a> · <a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/#draft-agreement" target="_blank" rel="noopener">PCB-5410 test and preliminary draft</a></div>
+                <div class="foot-num">17</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas growth-slide" id="slide-18" data-index="18">
+            <div class="slide-head">
+                <p class="kicker">Build stage 2 · Release A · Steps 04–06</p>
+                <h2 class="title">Feed the pilot with qualified supplier offers</h2>
+                <div class="subtitle">Start with the client’s existing approved sourcing brief and connect supplier selection to quote evaluation.</div>
+            </div>
+            <div class="content-body">
+                <figure class="growth-map">
+                    <img src="assets/agent-maps/agent-map-04-06.png" width="2240" height="760" alt="A06 and A07 qualify suppliers, A08 coordinates RFx, and A09 prepares supplier quotes. Human owners review eligibility, event criteria and the supplier offer.">
+                    <figcaption class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-04-06.png" target="_blank" rel="noopener">Open full-size map</a>
+                    </figcaption>
+                </figure>
+                <details class="growth-map-details">
+                    <summary>Linked roles and handoffs</summary>
+                    <ol class="growth-flow" aria-label="Workflow sequence">
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 04</p>
+                                <h3>Supplier qualification</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A06" target="_blank" rel="noopener"><span class="growth-id">A06</span>Supplier Discovery</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A07" target="_blank" rel="noopener"><span class="growth-id">A07</span>Supplier Qualification &amp; Risk</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Supplier shortlist with eligibility evidence and risks for buyer review.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 05</p>
+                                <h3>RFx &amp; competition</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A08" target="_blank" rel="noopener"><span class="growth-id">A08</span>RFx &amp; Sourcing Coordination</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Buyer-approved request, response requirements and event record.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 06</p>
+                                <h3>Supplier response &amp; pricing</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A09" target="_blank" rel="noopener"><span class="growth-id">A09</span>Proposal &amp; Quotation</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Supplier-reviewed quotation with commercial terms and deviations.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </details>
+                <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Pass approved supplier offers and their source documents into <a href="#slide-17">step 07 bid normalization</a>.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-4-title" target="_blank" rel="noopener">Procurement Lead · Steps 04–06</a></div>
+                <div class="foot-num">18</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas growth-slide" id="slide-19" data-index="19">
+            <div class="slide-head">
+                <p class="kicker">Build stage 2 · Release B · Steps 01–03</p>
+                <h2 class="title">Turn planning signals into an approved brief</h2>
+                <div class="subtitle">Add the agents that define the need before a sourcing event opens.</div>
+            </div>
+            <div class="content-body">
+                <figure class="growth-map">
+                    <img src="assets/agent-maps/agent-map-01-03.png" width="2240" height="760" alt="A01 and A02 plan demand and supply, A03 assesses market opportunities, and A04 and A05 prepare the sourcing scope. C06 and C01 appear as build candidates.">
+                    <figcaption class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-01-03.png" target="_blank" rel="noopener">Open full-size map</a>
+                    </figcaption>
+                </figure>
+                <details class="growth-map-details">
+                    <summary>Linked roles and handoffs</summary>
+                    <ol class="growth-flow" aria-label="Workflow sequence">
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 01</p>
+                                <h3>Demand &amp; supply planning</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A01" target="_blank" rel="noopener"><span class="growth-id">A01</span>Demand Planning</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A02" target="_blank" rel="noopener"><span class="growth-id">A02</span>Inventory &amp; Supply Planning</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Demand scenario, inventory gaps and replenishment options.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 02</p>
+                                <h3>Opportunity &amp; market discovery</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A03" target="_blank" rel="noopener"><span class="growth-id">A03</span>Market &amp; Opportunity Intelligence</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Market brief and sourcing opportunities for the category owner.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Step 03</p>
+                                <h3>Intake &amp; technical scope</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A04" target="_blank" rel="noopener"><span class="growth-id">A04</span>Intake &amp; Scope Clarification</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A05" target="_blank" rel="noopener"><span class="growth-id">A05</span>Technical Requirements</a></li>
+                                </ul>
+                                <p class="growth-handoff"><strong>Handoff</strong> · Approved sourcing brief with specifications and acceptance criteria.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </details>
+                <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Capture requester and technical sign-off, then use the brief to open <a href="#slide-18">step 04 supplier qualification</a>.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-1-title" target="_blank" rel="noopener">Procurement Lead · Steps 01–03</a></div>
+                <div class="foot-num">19</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas growth-slide" id="slide-20" data-index="20">
+            <div class="slide-head">
+                <h2 class="title">Configure the same workflow for each client</h2>
+                <div class="subtitle">Shared agents coordinate the case from the first request through draft review.</div>
+            </div>
+            <div class="content-body">
+                <figure class="growth-map">
+                    <img src="assets/agent-maps/agent-map-shared-workflow.png" width="2240" height="760" alt="Shared case record connected to S01 case coordination, S02 evidence stewardship, S03 policy and authority review, and S04 communication and document coordination. Each role has a human owner.">
+                    <figcaption class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-shared-workflow.png" target="_blank" rel="noopener">Open full-size map</a>
+                    </figcaption>
+                </figure>
+                <details class="growth-map-details">
+                    <summary>Linked roles and handoffs</summary>
+                    <ol class="growth-flow" aria-label="Workflow sequence">
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Set up the client</p>
+                                <h3>Configure inputs and rules</h3>
+                                <ul class="growth-list">
+                                    <li>Map ERP fields and supplier documents.</li>
+                                    <li>Set category rules, permissions and approval thresholds.</li>
+                                    <li>Load approved forms and agreement templates.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Run the case</p>
+                                <h3>Reuse shared agents</h3>
+                                <ul class="growth-list">
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#S01" target="_blank" rel="noopener"><span class="growth-id">S01</span>Case &amp; Task Coordination</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#S02" target="_blank" rel="noopener"><span class="growth-id">S02</span>Knowledge &amp; Evidence Stewardship</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#S03" target="_blank" rel="noopener"><span class="growth-id">S03</span>Policy &amp; Authority Review</a></li>
+                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#S04" target="_blank" rel="noopener"><span class="growth-id">S04</span>Communication &amp; Document Coordination</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="growth-node">
+                                <p class="growth-label">Complete each handoff</p>
+                                <h3>Review the evidence</h3>
+                                <ul class="growth-list">
+                                    <li>Link bid data and proposed terms to their sources.</li>
+                                    <li>Route exceptions and draft agreements to accountable reviewers.</li>
+                                    <li>Record the decision and the document version.</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ol>
+                </details>
+                <p class="growth-checkpoint"><strong>Test reuse</strong> · Deploy the workflow for a second client and measure configuration time and approval coverage.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#S01" target="_blank" rel="noopener">Procurement Lead · Shared roles S01–S04</a></div>
+                <div class="foot-num">20</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 21 (ANNOUNCEMENT) ==================== -->
+        <section class="slide-canvas slide16-canvas" id="slide-21" data-index="21">
             <div class="slide16-container">
                 <div class="slide16-left">
                     <div>
@@ -3254,7 +3820,79 @@
             <div class="slide-foot">
                 <div class="foot-brand">Finux Labs</div>
                 <div class="foot-note">Connected Intelligence · AI Summit Vancouver 2026 · Connextium Event Companion</div>
-                <div class="foot-num">16</div>
+                <div class="foot-num">21</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas seeding-slide" id="slide-22" data-index="22">
+            <div class="slide-head">
+                <h2 class="title">Seeding 1 · Fund the first client workflow</h2>
+                <div class="subtitle">Build and validate A10–A15 across evaluation, negotiation, and draft agreement review</div>
+            </div>
+            <div class="content-body">
+                <div class="funding-split">
+                    <div class="large-stat-card">
+                        <p class="giant-metric-number">C$750,000</p>
+                        <p class="stat-desc-lead">12 months · C$62,500 per month</p>
+                        <p>About four full-time equivalents across engineering, procurement workflows, and pilot delivery.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="deck-table funding-table">
+                            <thead>
+                                <tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Team and payroll costs</td><td>$540,000</td></tr>
+                                <tr><td>Cloud, models and integrations</td><td>$90,000</td></tr>
+                                <tr><td>Pilot delivery, security and review</td><td>$75,000</td></tr>
+                                <tr><td>Reserve</td><td>$45,000</td></tr>
+                                <tr class="total-row"><td>Total</td><td>$750,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="growth-checkpoint"><strong>Gate</strong> · Two paid pilots measured against client baselines, a repeatable second deployment, and a recorded decision for every action that requires approval.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Planning estimate · About C$135k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-num">22</div>
+            </div>
+        </section>
+
+        <section class="slide-canvas seeding-slide" id="slide-23" data-index="23">
+            <div class="slide-head">
+                <h2 class="title">Seeding 2 · Fund upstream agents and repeat deployments</h2>
+                <div class="subtitle">Add A01–A09 to cover lifecycle steps 01–06 and connect the full 01–09 workflow</div>
+            </div>
+            <div class="content-body">
+                <div class="funding-split">
+                    <div class="large-stat-card">
+                        <p class="giant-metric-number">C$2.5 million</p>
+                        <p class="stat-desc-lead">18 months · About C$139,000 per month</p>
+                        <p>About eight full-time equivalents across agent engineering, integrations, evaluation, and client implementation.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="deck-table funding-table">
+                            <thead>
+                                <tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Team and payroll costs</td><td>$1,650,000</td></tr>
+                                <tr><td>Cloud, models and connectors</td><td>$350,000</td></tr>
+                                <tr><td>Client deployment and assurance</td><td>$300,000</td></tr>
+                                <tr><td>Reserve</td><td>$200,000</td></tr>
+                                <tr class="total-row"><td>Total</td><td>$2,500,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="growth-checkpoint"><strong>Targets</strong> · Five active client deployments, one template reused across at least two clients, and tracked configuration time per deployment.</p>
+            </div>
+            <div class="slide-foot">
+                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-note">Conditional on Seeding 1 results · About C$137.5k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-num">23</div>
             </div>
         </section>
 
@@ -3263,7 +3901,8 @@
     <!-- Interactive Navigation Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const slides = document.querySelectorAll('.slide-canvas');
+            const slides = Array.from(document.querySelectorAll('.slide-canvas'));
+            const navbar = document.querySelector('.deck-navbar');
             const select = document.getElementById('slideSelect');
             const counter = document.getElementById('slideCounter');
             const prevBtn = document.getElementById('prevSlide');
@@ -3271,41 +3910,63 @@
             const totalSlides = slides.length;
 
             let currentSlideIndex = 1;
+            let endSlideIndex = totalSlides;
 
-            // Scroll spy using IntersectionObserver
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const idx = parseInt(entry.target.getAttribute('data-index'));
-                        currentSlideIndex = idx;
-                        updateControls(idx);
-                    }
-                });
-            }, {
-                threshold: 0.35
-            });
+            function readingOffset() {
+                return navbar.getBoundingClientRect().height + 12;
+            }
 
-            slides.forEach(slide => observer.observe(slide));
+            function isAtDeckEnd(scrollTop) {
+                return scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 8;
+            }
+
+            function syncControlsToScroll() {
+                if (isAtDeckEnd(window.scrollY)) {
+                    updateControls(endSlideIndex);
+                    return;
+                }
+                endSlideIndex = totalSlides;
+                const readingLine = readingOffset() + 1;
+                const nextSlideIndex = slides.findIndex(slide => slide.getBoundingClientRect().top > readingLine);
+                const visibleIndex = nextSlideIndex === -1 ? totalSlides : Math.max(1, nextSlideIndex);
+                updateControls(visibleIndex);
+            }
 
             function updateControls(idx) {
+                currentSlideIndex = idx;
                 if (counter) counter.textContent = `${idx} / ${totalSlides}`;
                 if (select) select.value = `slide-${idx}`;
             }
 
-            function scrollToSlide(idx) {
-                if (idx < 1) idx = 1;
-                if (idx > totalSlides) idx = totalSlides;
-                const target = document.getElementById(`slide-${idx}`);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
+            let scrollFrame = 0;
+            function scheduleScrollSync() {
+                if (scrollFrame) return;
+                scrollFrame = requestAnimationFrame(() => {
+                    scrollFrame = 0;
+                    syncControlsToScroll();
+                });
+            }
+
+            window.addEventListener('scroll', scheduleScrollSync, { passive: true });
+            window.addEventListener('resize', scheduleScrollSync);
+
+            function scrollToSlide(idx, behavior = 'smooth') {
+                const slideIndex = Math.min(totalSlides, Math.max(1, idx));
+                const target = slides[slideIndex - 1];
+                const top = window.scrollY + target.getBoundingClientRect().top - readingOffset();
+                const reachesEnd = isAtDeckEnd(top);
+                endSlideIndex = reachesEnd ? slideIndex : totalSlides;
+                window.scrollTo({
+                    top,
+                    // Tall viewports can leave multiple slides visible at the end.
+                    behavior: endSlideIndex < totalSlides ? 'instant' : behavior
+                });
+                if (reachesEnd) scheduleScrollSync();
             }
 
             if (select) {
-                select.addEventListener('change', (e) => {
-                    const id = e.target.value;
-                    const target = document.getElementById(id);
-                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                select.addEventListener('change', () => {
+                    scrollToSlide(select.selectedIndex + 1, 'instant');
                 });
             }
 
@@ -3321,9 +3982,19 @@
                 });
             }
 
+            document.querySelectorAll('.presentation-deck a[href^="#slide-"]').forEach(link => {
+                link.addEventListener('click', event => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    history.pushState(null, '', link.hash);
+                    scrollToSlide(Number(link.hash.slice('#slide-'.length)), 'instant');
+                });
+            });
+
             // Keyboard navigation
             window.addEventListener('keydown', (e) => {
                 if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                if (e.key === ' ' && document.activeElement.matches('summary, a, button')) return;
                 if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
                     e.preventDefault();
                     scrollToSlide(currentSlideIndex + 1);
@@ -3332,28 +4003,21 @@
                     scrollToSlide(currentSlideIndex - 1);
                 } else if (e.key === 'Home') {
                     e.preventDefault();
-                    scrollToSlide(1);
+                    scrollToSlide(1, 'instant');
                 } else if (e.key === 'End') {
                     e.preventDefault();
-                    scrollToSlide(totalSlides);
+                    scrollToSlide(totalSlides, 'instant');
                 }
             });
 
             // Auto-scroll on initial load for URL hash or ?slide= parameter
-            const hash = window.location.hash;
-            const urlParams = new URLSearchParams(window.location.search);
-            const slideParam = urlParams.get('slide');
-            if (slideParam) {
-                const target = document.getElementById(`slide-${slideParam}`);
-                if (target) {
-                    window.scrollTo(0, target.offsetTop - 60);
-                }
-            } else if (hash && hash.startsWith('#slide-')) {
-                const target = document.getElementById(hash.substring(1));
-                if (target) {
-                    window.scrollTo(0, target.offsetTop - 60);
-                }
+            const slideParam = new URLSearchParams(window.location.search).get('slide');
+            const requestedSlide = slideParam || window.location.hash.match(/^#slide-(\d+)$/)?.[1];
+            const initialSlide = Number(requestedSlide);
+            if (Number.isInteger(initialSlide) && initialSlide >= 1 && initialSlide <= totalSlides) {
+                scrollToSlide(initialSlide, 'instant');
             }
+            syncControlsToScroll();
         });
     </script>
 </body>
