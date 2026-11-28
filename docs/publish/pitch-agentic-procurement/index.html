@@ -1541,6 +1541,99 @@
             padding-right: 16px;
         }
 
+        .seeding-budget {
+            grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+            gap: 18px;
+        }
+
+        .seeding-budget .large-stat-card {
+            padding: 14px 16px;
+        }
+
+        .seeding-budget .giant-metric-number {
+            font-size: clamp(1.9rem, 3.25vw, 3rem);
+        }
+
+        .seeding-budget .stat-desc-lead {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            text-wrap: balance;
+        }
+
+        .seeding-budget .large-stat-card p:last-child {
+            color: var(--ink-sec);
+            font-size: 0.82rem;
+        }
+
+        .seeding-budget .funding-table th,
+        .seeding-budget .funding-table td {
+            padding: 7px 8px;
+            font-size: 0.78rem;
+        }
+
+        .seeding-budget .funding-table :is(th, td):last-child {
+            width: 88px;
+        }
+
+        .seeding-allocation-heading > a {
+            color: var(--mint);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-underline-offset: 2px;
+        }
+
+        .seeding-role-link {
+            color: inherit;
+            text-decoration: none;
+            text-underline-offset: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .seeding-role-link:hover,
+        .seeding-role-link:focus-visible {
+            color: var(--mint);
+            text-decoration: underline;
+        }
+
+        .seeding-role-link .growth-id {
+            font-size: inherit;
+            text-decoration: underline;
+            text-decoration-color: var(--muted-light);
+        }
+
+        .seeding-role-catalog {
+            display: grid;
+            gap: 5px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-sec);
+            font-size: 0.77rem;
+            line-height: 1.3;
+        }
+
+        .seeding-role-band {
+            display: grid;
+            grid-template-columns: 9rem minmax(0, 1fr);
+            gap: 4px 8px;
+        }
+
+        .seeding-role-band h3 {
+            font-size: inherit;
+        }
+
+        .seeding-role-band ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px 10px;
+            list-style: none;
+        }
+
+        @media screen and (max-width: 600px) {
+            .seeding-role-band {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Slide 16 Specifics - AI Summit Vancouver 2026 */
         .slide16-canvas {
             background-color: #F4F2EB;
@@ -1631,8 +1724,10 @@
 
         .summit-meta-tags {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 10px;
+            width: fit-content;
+            max-width: 100%;
             margin-bottom: 24px;
         }
 
@@ -1696,6 +1791,22 @@
             background: #0E2028;
             transform: translateY(-2px);
             box-shadow: 0 6px 18px rgba(24, 52, 64, 0.3);
+        }
+
+        @media screen {
+            .slide16-canvas {
+                aspect-ratio: auto;
+            }
+
+            .slide16-container {
+                flex: 1 0 auto;
+            }
+        }
+
+        @media screen and (min-width: 881px) {
+            .slide16-canvas {
+                min-height: max(560px, calc((min(100vw, var(--deck-max-width)) - 32px) * 9 / 16));
+            }
         }
 
         .summit-url-text {
@@ -2391,6 +2502,479 @@
             gap: 10px;
         }
 
+        /* Procurement lifecycle overview */
+        .lifecycle-caption {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 12px;
+            margin-bottom: 8px;
+            color: var(--ink-sec);
+            font-size: 0.88rem;
+        }
+
+        .lifecycle-scroll-hint {
+            display: none;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .lifecycle-scroll {
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .lifecycle-scroll:focus-visible {
+            outline: 2px solid var(--mint);
+            outline-offset: 2px;
+        }
+
+        .lifecycle-stages {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows:
+                [build-groups] auto
+                [step-names] auto
+                [axis] auto
+                [agents] 1fr
+                [candidates] auto
+                [reviews] auto
+                [handoffs] auto
+                [end];
+            min-width: 55rem;
+            border: 1px solid var(--line);
+        }
+
+        .lifecycle-stage {
+            display: grid;
+            grid-row: build-groups / end;
+            grid-template-rows: subgrid;
+            min-width: 0;
+            border-top: 3px solid var(--slate-primary);
+            background: var(--canvas-card);
+        }
+
+        .lifecycle-stage + .lifecycle-stage {
+            border-left: 1px solid var(--line);
+        }
+
+        .lifecycle-stage.first-build {
+            border-top-color: var(--mint);
+            background: var(--mint-light);
+        }
+
+        .lifecycle-stage-head {
+            grid-row: build-groups;
+            padding: 10px 12px 12px;
+            font-size: 1rem;
+            line-height: 1.25;
+        }
+
+        .lifecycle-stage-head .growth-label {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .lifecycle-stage-head a {
+            color: var(--ink);
+            text-decoration-color: var(--muted-light);
+            text-underline-offset: 2px;
+        }
+
+        .lifecycle-stage-head a:hover,
+        .lifecycle-stage-head a:focus-visible {
+            color: var(--mint);
+            text-decoration-color: currentColor;
+        }
+
+        .lifecycle-steps {
+            --marker-size: 1.75rem;
+            position: relative;
+            display: grid;
+            grid-row: step-names / handoffs;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: subgrid;
+            padding: 0 4px 12px;
+            list-style: none;
+        }
+
+        .lifecycle-steps::before,
+        .lifecycle-stage:last-child .lifecycle-steps::after {
+            content: "";
+            position: absolute;
+            grid-row: axis / agents;
+        }
+
+        .lifecycle-steps::before {
+            top: calc(var(--marker-size) / 2 - 1px);
+            right: 0;
+            left: 0;
+            border-top: 2px solid var(--mint);
+        }
+
+        .lifecycle-stage:first-child .lifecycle-steps::before {
+            left: calc(100% / 6);
+        }
+
+        .lifecycle-stage + .lifecycle-stage .lifecycle-steps::before {
+            left: -1px;
+        }
+
+        .lifecycle-stage:last-child .lifecycle-steps::before {
+            right: 10px;
+        }
+
+        .lifecycle-stage:last-child .lifecycle-steps::after {
+            top: calc(var(--marker-size) / 2 - 4px);
+            right: 10px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid var(--mint);
+            border-right: 2px solid var(--mint);
+            transform: rotate(45deg);
+        }
+
+        .lifecycle-steps > li {
+            display: grid;
+            grid-row: step-names / handoffs;
+            grid-template-rows: subgrid;
+            min-width: 0;
+            padding: 0 5px;
+        }
+
+        .lifecycle-marker {
+            position: relative;
+            display: grid;
+            grid-row: axis;
+            place-items: center;
+            width: var(--marker-size);
+            height: var(--marker-size);
+            margin: 0 auto;
+            border-radius: 50%;
+            background: var(--slate-primary);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lifecycle-stage.first-build .lifecycle-marker {
+            background: var(--mint);
+        }
+
+        .lifecycle-steps h4 {
+            grid-row: step-names;
+            align-self: end;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+            line-height: 1.2;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .lifecycle-supplier-step {
+            --supplier-step-color: #245f90;
+            background: #eaf2f8;
+        }
+
+        .lifecycle-supplier-step .lifecycle-marker {
+            background: var(--supplier-step-color);
+        }
+
+        .lifecycle-supplier-step h4 {
+            color: var(--supplier-step-color);
+        }
+
+        .lifecycle-supplier-step h4 small {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.72rem;
+        }
+
+        .lifecycle-agents {
+            display: grid;
+            grid-row: agents;
+            align-content: start;
+            gap: 6px;
+            margin-top: 9px;
+            list-style: none;
+            color: var(--ink-sec);
+            font-size: 0.78rem;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .lifecycle-output {
+            grid-row: handoffs;
+            margin: 0 12px;
+            padding: 8px 0 10px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-sec);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .seeding-axis {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 4fr);
+        }
+
+        .seeding-axis-row {
+            display: contents;
+        }
+
+        .seeding-axis .lifecycle-stage-head {
+            padding: 10px 8px;
+        }
+
+        .seeding-axis .lifecycle-steps {
+            padding-inline: 0;
+        }
+
+        .seeding-axis-row:first-child .lifecycle-stage:first-child .lifecycle-steps {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .seeding-axis-row:first-child .lifecycle-stage:first-child .lifecycle-steps::before {
+            left: 50%;
+        }
+
+        .seeding-axis-row:first-child .lifecycle-stage:last-child .lifecycle-steps::before {
+            right: 0;
+        }
+
+        .seeding-axis-row:first-child .lifecycle-stage:last-child .lifecycle-steps::after {
+            content: none;
+        }
+
+        .seeding-axis-row:last-child .lifecycle-stage {
+            border-left: 1px solid var(--line);
+        }
+
+        .seeding-axis-row:last-child .lifecycle-steps {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .seeding-axis-row:last-child .lifecycle-steps::before {
+            left: -1px;
+        }
+
+        .lifecycle-zoom {
+            grid-template-columns: minmax(0, 1fr);
+            min-width: 42rem;
+        }
+
+        .lifecycle-zoom .lifecycle-stage-head {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 12px 16px 16px;
+        }
+
+        .lifecycle-zoom .lifecycle-stage-head .growth-label {
+            margin: 0;
+        }
+
+        .lifecycle-zoom .lifecycle-steps,
+        .lifecycle-zoom .lifecycle-steps > li {
+            grid-row: step-names / end;
+        }
+
+        .lifecycle-zoom .lifecycle-steps {
+            padding: 0;
+        }
+
+        .lifecycle-zoom .lifecycle-steps > li {
+            padding: 0 16px;
+        }
+
+        .lifecycle-zoom .lifecycle-steps > li + li {
+            border-left: 1px solid var(--mint-border);
+        }
+
+        .lifecycle-zoom .lifecycle-steps h4 {
+            font-size: 1rem;
+        }
+
+        .lifecycle-zoom .lifecycle-agents {
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .lifecycle-zoom .growth-id {
+            min-width: 2rem;
+        }
+
+        .lifecycle-role-icon {
+            display: inline-grid;
+            flex: none;
+            place-items: center;
+            width: 1rem;
+            height: 1rem;
+            color: #245f90;
+        }
+
+        .lifecycle-role-icon::before {
+            content: "";
+            box-sizing: border-box;
+            width: var(--role-icon-size, 0.5rem);
+            height: var(--role-icon-size, 0.5rem);
+            border: 1.5px solid currentColor;
+            border-radius: 50%;
+        }
+
+        .lifecycle-role-icon.specialist {
+            --role-icon-size: 0.68rem;
+        }
+
+        .lifecycle-role-icon.cross-stage {
+            --role-icon-size: 0.86rem;
+        }
+
+        .lifecycle-role-icon.build-candidate {
+            --role-icon-size: 0.75rem;
+            color: #684587;
+        }
+
+        .lifecycle-role-icon.build-candidate::before {
+            border-style: dashed;
+        }
+
+        .lifecycle-zoom .growth-role .lifecycle-role-icon {
+            align-self: flex-start;
+        }
+
+        .lifecycle-review {
+            grid-row: reviews;
+            margin: 14px 0 10px;
+            color: var(--ink-sec);
+            font-size: 0.86rem;
+            line-height: 1.35;
+        }
+
+        .lifecycle-review strong {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--primary-purple);
+        }
+
+        .lifecycle-zoom .lifecycle-output {
+            margin: 0;
+            padding: 8px 0 12px;
+            border-top-color: var(--mint-border);
+            font-weight: 400;
+        }
+
+        .lifecycle-candidates {
+            grid-row: candidates;
+            margin-top: 10px;
+            color: var(--ink-sec);
+            font-size: 0.78rem;
+            line-height: 1.25;
+        }
+
+        .lifecycle-candidates > p {
+            margin-bottom: 3px;
+            color: #684587;
+            font-weight: 700;
+        }
+
+        .lifecycle-candidates > ul {
+            display: grid;
+            gap: 3px;
+            list-style: none;
+        }
+
+        .lifecycle-candidates > ul + p {
+            margin-top: 8px;
+        }
+
+        .lifecycle-zoom-footer,
+        .lifecycle-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+        }
+
+        .lifecycle-zoom-footer {
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .lifecycle-zoom-footer .growth-map-links {
+            margin-top: 0;
+        }
+
+        .lifecycle-legend {
+            list-style: none;
+            color: var(--ink-sec);
+            font-size: 0.8rem;
+        }
+
+        .lifecycle-legend > li {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        @media screen and (max-width: calc(55rem + 130px)) {
+            #slide-16 .lifecycle-scroll-hint {
+                display: inline;
+            }
+
+            .seeding-axis {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                min-width: 28rem;
+                gap: 10px;
+                border: 0;
+            }
+
+            .seeding-axis-row {
+                display: grid;
+                min-width: 0;
+            }
+
+            .seeding-axis-row:first-child {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+            }
+
+            .seeding-axis-row:last-child {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .seeding-axis-row:first-child .lifecycle-stage:last-child .lifecycle-steps::before {
+                right: 10px;
+            }
+
+            .seeding-axis-row:first-child .lifecycle-stage:last-child .lifecycle-steps::after {
+                content: "";
+            }
+
+            .seeding-axis-row:last-child .lifecycle-stage {
+                border-left: 0;
+            }
+
+            .seeding-axis-row:last-child .lifecycle-steps::before {
+                left: 12.5%;
+            }
+        }
+
+        @media screen and (width < calc(28rem + 50px)) {
+            #slide-23 .lifecycle-scroll-hint {
+                display: inline;
+            }
+        }
+
+        @media screen and (max-width: calc(42rem + 58px)) {
+            .lifecycle-zoom-hint {
+                display: block;
+                margin-bottom: 8px;
+            }
+        }
+
         .growth-map img {
             display: block;
             width: 100%;
@@ -2404,12 +2988,6 @@
             gap: 4px 16px;
             margin-top: 5px;
             font-size: 0.82rem;
-        }
-
-        .growth-map-links nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 12px;
         }
 
         .growth-map-links a,
@@ -2465,21 +3043,6 @@
             border: 1px solid var(--line);
             border-top: 3px solid var(--slate-primary);
             color: var(--ink);
-        }
-
-        a.growth-node {
-            text-decoration: none;
-        }
-
-        a.growth-node:hover,
-        a.growth-node:focus-visible {
-            border-color: var(--mint);
-            background: var(--mint-light);
-        }
-
-        .growth-node.first-build {
-            border-top-color: var(--mint);
-            background: var(--mint-light);
         }
 
         .growth-node h3 {
@@ -2618,6 +3181,15 @@
             .growth-map-details {
                 display: none !important;
             }
+            .lifecycle-scroll {
+                overflow: visible;
+            }
+            .lifecycle-scroll:focus-visible {
+                outline: none;
+            }
+            .lifecycle-stages {
+                min-width: 0;
+            }
             .presentation-deck {
                 margin: 0 !important;
                 padding: 0 !important;
@@ -2658,7 +3230,7 @@
                 z-index: 5 !important;
             }
             .slide16-left {
-                padding: 75px 50px 45px 75px !important;
+                padding: 40px 50px 22px 75px !important;
             }
             .slide16-hero-title {
                 font-size: 3.5rem !important;
@@ -2669,9 +3241,13 @@
                 font-size: 1.15rem !important;
                 margin-bottom: 26px !important;
             }
+            .summit-meta-tags {
+                gap: 8px;
+                margin-bottom: 18px;
+            }
             .summit-tag {
                 font-size: 1.05rem !important;
-                padding: 10px 16px !important;
+                padding: 6px 14px !important;
             }
             .summit-primary-btn {
                 font-size: 1.25rem !important;
@@ -2715,7 +3291,7 @@
                     <option value="slide-12">12: Pricing & Economics</option>
                     <option value="slide-13">13: Paid Pilot Validation</option>
                     <option value="slide-14">14: Founder & Execution</option>
-                    <option value="slide-15">15: 18-Month Plan</option>
+                    <option value="slide-15">15: 12-Month Plan</option>
                     <option value="slide-16">16: Growth of the Procurement Agentic Factory</option>
                     <option value="slide-17">17: Build First · Evaluation to Draft</option>
                     <option value="slide-18">18: Extend · Qualification to Quotation</option>
@@ -2744,7 +3320,7 @@
                         <p class="cover-subheadline">Supplier cost assessment and Sourcing</p>
                     </div>
                     <div class="cover-meta">
-                        <div class="cover-raise-tag">C$220,000 Pre-seed</div>
+                        <div class="cover-raise-tag">$220,000 Pre-seed</div>
                         <div class="cover-date-tag">October 2026</div>
                     </div>
                 </div>
@@ -2865,7 +3441,7 @@
 
                     <figure class="feasible-interval-figure">
                         <img src="assets/feasible-interval.svg" width="640" height="400"
-                            alt="Feasible unit-price interval for ABC Electronics: supplier floor C$1.1099 to buyer ceiling C$1.1277. C$1.11 and C$1.12 satisfy both limits.">
+                            alt="Feasible unit-price interval for ABC Electronics: supplier floor $1.1099 to buyer ceiling $1.1277. $1.11 and $1.12 satisfy both limits.">
                     </figure>
                 </div>
 
@@ -3103,11 +3679,11 @@
                     <!-- Callouts -->
                     <div class="chart-stats-callouts">
                         <div class="stat-badge-group">
-                            <div class="stat-val">US$98,777</div>
+                            <div class="stat-val">$98,777</div>
                             <div class="stat-lbl"><strong>Supplier 2</strong><br>lowest modeled annual cost</div>
                         </div>
                         <div class="stat-badge-group">
-                            <div class="stat-val iris-color">US$19,108</div>
+                            <div class="stat-val iris-color">$19,108</div>
                             <div class="stat-lbl">below Supplier 3 with more inventory and a longer mean lead time</div>
                         </div>
                     </div>
@@ -3186,7 +3762,7 @@
                             5% meet the initial profile ≈ 4,289 potential accounts
                         </div>
                         <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary-purple); margin-bottom: 8px;">
-                            US$1,500 annual subscription ≈ US$6.4m / year
+                            $1,500 annual subscription ≈ $6.4m / year
                         </div>
                         <div style="font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line-light); padding-top: 6px;">
                             Annual-plan subscription scenario. Usage fees remain unmodeled.
@@ -3262,15 +3838,15 @@
             <div class="content-body">
                 <div class="pricing-cards-split">
                     <div class="pricing-box">
-                        <div class="pricing-price-val">US$1,200</div>
+                        <div class="pricing-price-val">$1,200</div>
                         <div class="pricing-title">8-week paid pilot</div>
                         <div class="pricing-details">
                             One purchasing category · A scoped negotiation and outcome review
                         </div>
                     </div>
                     <div class="pricing-box lavender-accent">
-                        <div class="pricing-price-val lavender-color">US$1,500 / year</div>
-                        <div class="pricing-title">or US$150 / month</div>
+                        <div class="pricing-price-val lavender-color">$1,500 / year</div>
+                        <div class="pricing-title">or $150 / month</div>
                         <div class="pricing-details">
                             Workspace subscription
                         </div>
@@ -3302,13 +3878,13 @@
                 </div>
 
                 <div class="banner-highlight-bar">
-                    50 annual plans = US$75,000 subscription ARR
+                    50 annual plans = $75,000 subscription ARR
                 </div>
             </div>
 
             <div class="slide-foot">
                 <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">All prices USD. Usage rates and whether fees combine remain to validate. Pilot fees do not count as subscription ARR.</div>
+                <div class="foot-note">All prices CAD. Usage rates and whether fees combine remain to validate. Pilot fees do not count as subscription ARR.</div>
                 <div class="foot-num">12</div>
             </div>
         </section>
@@ -3426,15 +4002,15 @@
         <!-- ==================== SLIDE 15 (SLIDE 16 THEME) ==================== -->
         <section class="slide-canvas" id="slide-15" data-index="15">
             <div class="slide-head">
-                <h2 class="title">An 18-month plan for C$220,000</h2>
-                <div class="subtitle">An 18-month Pre-seed plan for agent-assisted negotiation and three paid Canadian pilots</div>
+                <h2 class="title">A 12-month plan for $220,000</h2>
+                <div class="subtitle">A 12-month Pre-seed plan for agent-assisted negotiation and three paid Canadian pilots</div>
             </div>
 
             <div class="content-body">
                 <div class="funding-split">
                     <div class="large-stat-card">
-                        <div class="giant-metric-number">C$220k</div>
-                        <div class="stat-desc-lead">18 months · <span style="color: var(--muted);">≈C$12,200 monthly budget</span></div>
+                        <div class="giant-metric-number">$220k</div>
+                        <div class="stat-desc-lead">12 months · <span style="color: var(--muted);">≈$18,300 monthly budget</span></div>
                         <div class="dark-highlight-box">
                             Target: three paid pilots and initial recurring revenue.
                         </div>
@@ -3445,7 +4021,7 @@
                             <thead>
                                 <tr>
                                     <th>Use of funds</th>
-                                    <th style="text-align: right;">C$</th>
+                                    <th style="text-align: right;">$</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -3494,61 +4070,118 @@
         <section class="slide-canvas growth-slide" id="slide-16" data-index="16">
             <div class="slide-head">
                 <h2 class="title">Growth of the Procurement Agentic Factory</h2>
-                <div class="subtitle">The arrows show lifecycle order.</div>
+                <div class="subtitle">Build starts with steps 07–09 and extends upstream in two releases.</div>
             </div>
             <div class="content-body">
-                <figure class="growth-map">
-                    <img src="assets/agent-maps/agent-map-01-09.png" width="2240" height="760" alt="Lifecycle overview with three groups: planning and intake (01–03, A01–A05), supplier sourcing (04–06, A06–A09), and evaluation through draft agreement (07–09, A10–A15).">
-                    <figcaption class="growth-map-links">
-                        <a href="assets/agent-maps/agent-map-01-09.png" target="_blank" rel="noopener">Open full-size map</a>
-                        <nav aria-label="Open a lifecycle slice">
-                            <a href="#slide-19">Steps 01–03</a>
-                            <a href="#slide-18">Steps 04–06</a>
-                            <a href="#slide-17">Steps 07–09</a>
-                        </nav>
+                <figure>
+                    <figcaption class="lifecycle-caption">
+                        <strong id="lifecycle-axis-title">Procurement lifecycle</strong>
+                        <span class="lifecycle-scroll-hint">Scroll horizontally to see all nine steps</span>
                     </figcaption>
+                    <div class="lifecycle-scroll" role="region" aria-labelledby="lifecycle-axis-title" tabindex="0">
+                        <div class="lifecycle-stages">
+                            <section class="lifecycle-stage" aria-labelledby="lifecycle-planning">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-planning">
+                                    <span class="growth-label">Build stage 2 · Release B</span>
+                                    <a href="#slide-19">Planning &amp; intake</a>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list">
+                                    <li>
+                                        <span class="lifecycle-marker">01</span>
+                                        <h4>Demand &amp; supply planning</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A01</span> Demand Planning</li>
+                                            <li><span class="growth-id">A02</span> Inventory &amp; Supply Planning</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">02</span>
+                                        <h4>Opportunity &amp; market discovery</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A03</span> Market &amp; Opportunity Intelligence</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">03</span>
+                                        <h4>Intake &amp; technical scope</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A04</span> Intake &amp; Scope Clarification</li>
+                                            <li><span class="growth-id">A05</span> Technical Requirements</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                                <p class="lifecycle-output">Approved sourcing brief</p>
+                            </section>
+                            <section class="lifecycle-stage" aria-labelledby="lifecycle-sourcing">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-sourcing">
+                                    <span class="growth-label">Build stage 2 · Release A</span>
+                                    <a href="#slide-18">Supplier sourcing</a>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list" start="4">
+                                    <li>
+                                        <span class="lifecycle-marker">04</span>
+                                        <h4>Supplier qualification</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A06</span> Supplier Discovery</li>
+                                            <li><span class="growth-id">A07</span> Supplier Qualification &amp; Risk</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">05</span>
+                                        <h4>RFx &amp; competition</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A08</span> RFx &amp; Sourcing Coordination</li>
+                                        </ul>
+                                    </li>
+                                    <li class="lifecycle-supplier-step">
+                                        <span class="lifecycle-marker">06</span>
+                                        <h4>Supplier response &amp; pricing <small>Supplier side</small></h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A09</span> Proposal &amp; Quotation</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                                <p class="lifecycle-output">Reviewed supplier quotes</p>
+                            </section>
+                            <section class="lifecycle-stage first-build" aria-labelledby="lifecycle-agreement">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-agreement">
+                                    <span class="growth-label">Build stage 1</span>
+                                    <a href="#slide-17">Evaluation to agreement</a>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list" start="7">
+                                    <li>
+                                        <span class="lifecycle-marker">07</span>
+                                        <h4>Evaluation &amp; feasibility</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A10</span> Bid Normalization</li>
+                                            <li><span class="growth-id">A11</span> Cost &amp; Scenario Evaluation</li>
+                                            <li><span class="growth-id">A12</span> Technical Compliance &amp; Feasibility</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">08</span>
+                                        <h4>Negotiation &amp; award</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A13</span> Buyer Negotiation</li>
+                                            <li><span class="growth-id">A14</span> Supplier Negotiation</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">09</span>
+                                        <h4>Contracts &amp; obligations</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li><span class="growth-id">A15</span> Contract &amp; Obligation</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                                <p class="lifecycle-output">Draft agreement for review</p>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="growth-map-links">
+                        <a href="assets/agent-maps/agent-map-01-09.png" target="_blank" rel="noopener">Open full-size overview image</a>
+                    </div>
                 </figure>
-                <details class="growth-map-details">
-                    <summary>Linked roles and handoffs</summary>
-                    <ol class="growth-flow" aria-label="Workflow sequence">
-                        <li>
-                            <a class="growth-node" href="#slide-19">
-                                <p class="growth-label">Build stage 2 · Release B</p>
-                                <h3>Plan the need</h3>
-                                <ul class="growth-list">
-                                    <li><span class="growth-id">01</span> Demand &amp; supply planning</li>
-                                    <li><span class="growth-id">02</span> Opportunity &amp; market discovery</li>
-                                    <li><span class="growth-id">03</span> Intake &amp; technical scope</li>
-                                </ul>
-                                <p class="growth-handoff">A01–A05 · Approved sourcing brief</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="growth-node" href="#slide-18">
-                                <p class="growth-label">Build stage 2 · Release A</p>
-                                <h3>Qualify and collect offers</h3>
-                                <ul class="growth-list">
-                                    <li><span class="growth-id">04</span> Supplier qualification</li>
-                                    <li><span class="growth-id">05</span> RFx &amp; competition</li>
-                                    <li><span class="growth-id">06</span> Supplier response &amp; pricing</li>
-                                </ul>
-                                <p class="growth-handoff">A06–A09 · Reviewed supplier quotes</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="growth-node first-build" href="#slide-17">
-                                <p class="growth-label">Build stage 1 · Start here</p>
-                                <h3>Evaluate and reach draft terms</h3>
-                                <ul class="growth-list">
-                                    <li><span class="growth-id">07</span> Evaluation &amp; feasibility</li>
-                                    <li><span class="growth-id">08</span> Negotiation &amp; award</li>
-                                    <li><span class="growth-id">09</span> Contracts &amp; obligations</li>
-                                </ul>
-                                <p class="growth-handoff">A10–A15 · Draft agreement for review</p>
-                            </a>
-                        </li>
-                    </ol>
-                </details>
                 <p class="growth-checkpoint"><strong>Factory model</strong> · Reuse agent roles and handoffs. Configure each client’s category rules, source systems and approval workflow.</p>
             </div>
             <div class="slide-foot">
@@ -3560,55 +4193,140 @@
 
         <section class="slide-canvas growth-slide" id="slide-17" data-index="17">
             <div class="slide-head">
-                <p class="kicker">Build stage 1 · Steps 07–09</p>
                 <h2 class="title">Build the workflow from bid to draft agreement</h2>
-                <div class="subtitle">Use the Cost Explorer alpha and the Requistion negotiation test to build a client pilot.</div>
             </div>
             <div class="content-body">
-                <figure class="growth-map">
-                    <img src="assets/agent-maps/agent-map-07-09.png" width="2240" height="760" alt="A10–A12 evaluate bids, A13 and A14 negotiate within separate mandates, and A15 prepares a draft agreement for authorized review. The map lists human decisions and handoffs.">
-                    <figcaption class="growth-map-links">
-                        <a href="assets/agent-maps/agent-map-07-09.png" target="_blank" rel="noopener">Open full-size map</a>
-                    </figcaption>
+                <figure>
+                    <figcaption class="lifecycle-scroll-hint lifecycle-zoom-hint">Scroll horizontally to see steps 07–09</figcaption>
+                    <div class="lifecycle-scroll" role="region" aria-labelledby="lifecycle-build-stage-1" tabindex="0">
+                        <div class="lifecycle-stages lifecycle-zoom">
+                            <div class="lifecycle-stage first-build">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-build-stage-1">
+                                    <span class="growth-label">Build stage 1</span>
+                                    <span>Evaluation, negotiations &amp; contracts</span>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list" start="7">
+                                    <li>
+                                        <span class="lifecycle-marker">07</span>
+                                        <h4>Evaluation &amp; feasibility</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A10" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A10</span> Bid Normalization
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A11" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A11</span> Cost &amp; Scenario Evaluation
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A12" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon specialist" role="img" aria-label="Specialist"></span>
+                                                    <span class="growth-id">A12</span> Technical Compliance &amp; Feasibility
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C01" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C01</span> Supplier &amp; Item Master Data Steward
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C02" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C02</span> Capacity &amp; Production Coordination
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C06" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C06</span> Supply Network Resilience
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The buyer chooses feasible bids. Finance checks costs and engineering checks technical fit.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Comparable bids, cost scenarios and technical exceptions.</p>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">08</span>
+                                        <h4>Negotiation &amp; award</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A13" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A13</span> Buyer Negotiation
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A14" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A14</span> Supplier Negotiation
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <p class="lifecycle-review"><strong>Human review</strong> Each party sets its own limits. An authorized approver decides the award.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Proposed terms and a human award decision.</p>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">09</span>
+                                        <h4>Contracts &amp; obligations</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A15" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A15</span> Contract &amp; Obligation
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C03" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C03</span> Trade &amp; Logistics Compliance
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C04" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C04</span> Sustainability &amp; Chain-of-Custody
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C05" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C05</span> Service Acceptance &amp; Milestone Verification
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> Legal reviews the draft. Authorized signatories control any later commitment.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Draft agreement, clause deviations and a review record.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lifecycle-zoom-footer">
+                        <ul class="lifecycle-legend" role="list" aria-label="Agent role markers">
+                            <li><span class="lifecycle-role-icon" aria-hidden="true"></span> Stage core</li>
+                            <li><span class="lifecycle-role-icon specialist" aria-hidden="true"></span> Specialist</li>
+                            <li><span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span> Build candidate</li>
+                        </ul>
+                        <div class="growth-map-links">
+                            <a href="assets/agent-maps/agent-map-07-09.png" target="_blank" rel="noopener">Open reference map</a>
+                        </div>
+                    </div>
                 </figure>
-                <details class="growth-map-details">
-                    <summary>Linked roles and handoffs</summary>
-                    <ol class="growth-flow" aria-label="Workflow sequence">
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 07</p>
-                                <h3>Evaluation &amp; feasibility</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A10" target="_blank" rel="noopener"><span class="growth-id">A10</span>Bid Normalization</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A11" target="_blank" rel="noopener"><span class="growth-id">A11</span>Cost &amp; Scenario Evaluation</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A12" target="_blank" rel="noopener"><span class="growth-id">A12</span>Technical Compliance &amp; Feasibility</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Comparable bids, cost scenarios and technical exceptions.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 08</p>
-                                <h3>Negotiation &amp; award</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A13" target="_blank" rel="noopener"><span class="growth-id">A13</span>Buyer Negotiation</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A14" target="_blank" rel="noopener"><span class="growth-id">A14</span>Supplier Negotiation</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Proposed terms and a human award decision. Each party sets its own limits.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 09</p>
-                                <h3>Contracts &amp; obligations</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A15" target="_blank" rel="noopener"><span class="growth-id">A15</span>Contract &amp; Obligation</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Draft agreement, clause deviations and a review record.</p>
-                            </div>
-                        </li>
-                    </ol>
-                </details>
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Run a full quote-to-draft case with source evidence and recorded reviewer decisions. Send revised terms back through cost and feasibility checks.</p>
             </div>
             <div class="slide-foot">
@@ -3620,53 +4338,136 @@
 
         <section class="slide-canvas growth-slide" id="slide-18" data-index="18">
             <div class="slide-head">
-                <p class="kicker">Build stage 2 · Release A · Steps 04–06</p>
                 <h2 class="title">Feed the pilot with qualified supplier offers</h2>
-                <div class="subtitle">Start with the client’s existing approved sourcing brief and connect supplier selection to quote evaluation.</div>
             </div>
             <div class="content-body">
-                <figure class="growth-map">
-                    <img src="assets/agent-maps/agent-map-04-06.png" width="2240" height="760" alt="A06 and A07 qualify suppliers, A08 coordinates RFx, and A09 prepares supplier quotes. Human owners review eligibility, event criteria and the supplier offer.">
-                    <figcaption class="growth-map-links">
-                        <a href="assets/agent-maps/agent-map-04-06.png" target="_blank" rel="noopener">Open full-size map</a>
-                    </figcaption>
+                <figure>
+                    <figcaption class="lifecycle-scroll-hint lifecycle-zoom-hint">Scroll horizontally to see steps 04–06</figcaption>
+                    <div class="lifecycle-scroll" role="region" aria-labelledby="lifecycle-release-a" tabindex="0">
+                        <div class="lifecycle-stages lifecycle-zoom">
+                            <div class="lifecycle-stage">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-release-a">
+                                    <span class="growth-label">Build stage 2 · Release A</span>
+                                    <span>Supplier qualification to reviewed quote</span>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list" start="4">
+                                    <li>
+                                        <span class="lifecycle-marker">04</span>
+                                        <h4>Supplier qualification</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A06" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A06</span> Supplier Discovery
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A07" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A07</span> Supplier Qualification &amp; Risk
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C01" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C01</span> Supplier &amp; Item Master Data Steward
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C04" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C04</span> Sustainability &amp; Chain-of-Custody
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C07" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C07</span> Counterparty Identity &amp; Payment Change
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C03" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C03</span> Trade &amp; Logistics Compliance
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C06" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C06</span> Supply Network Resilience
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The supplier manager approves eligibility using evidence from supplier contacts.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Supplier shortlist with eligibility evidence and risks for buyer review.</p>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">05</span>
+                                        <h4>RFx &amp; competition</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A08" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A08</span> RFx &amp; Sourcing Coordination
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C03" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C03</span> Trade &amp; Logistics Compliance
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C04" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C04</span> Sustainability &amp; Chain-of-Custody
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The buyer owns the sourcing event. The category owner accepts the criteria.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Buyer-approved request, response requirements and event record.</p>
+                                    </li>
+                                    <li class="lifecycle-supplier-step">
+                                        <span class="lifecycle-marker">06</span>
+                                        <h4>Supplier response &amp; pricing <small>Supplier side</small></h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A09" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A09</span> Proposal &amp; Quotation
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The proposal lead approves the supplier response. The buyer reviews the submitted offer.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Supplier-reviewed quotation with commercial terms and deviations.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lifecycle-zoom-footer">
+                        <ul class="lifecycle-legend" role="list" aria-label="Agent role markers">
+                            <li><span class="lifecycle-role-icon" aria-hidden="true"></span> Stage core</li>
+                            <li><span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span> Build candidate</li>
+                        </ul>
+                        <div class="growth-map-links">
+                            <a href="assets/agent-maps/agent-map-04-06.png" target="_blank" rel="noopener">Open reference map</a>
+                        </div>
+                    </div>
                 </figure>
-                <details class="growth-map-details">
-                    <summary>Linked roles and handoffs</summary>
-                    <ol class="growth-flow" aria-label="Workflow sequence">
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 04</p>
-                                <h3>Supplier qualification</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A06" target="_blank" rel="noopener"><span class="growth-id">A06</span>Supplier Discovery</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A07" target="_blank" rel="noopener"><span class="growth-id">A07</span>Supplier Qualification &amp; Risk</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Supplier shortlist with eligibility evidence and risks for buyer review.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 05</p>
-                                <h3>RFx &amp; competition</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A08" target="_blank" rel="noopener"><span class="growth-id">A08</span>RFx &amp; Sourcing Coordination</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Buyer-approved request, response requirements and event record.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 06</p>
-                                <h3>Supplier response &amp; pricing</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A09" target="_blank" rel="noopener"><span class="growth-id">A09</span>Proposal &amp; Quotation</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Supplier-reviewed quotation with commercial terms and deviations.</p>
-                            </div>
-                        </li>
-                    </ol>
-                </details>
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Pass approved supplier offers and their source documents into <a href="#slide-17">step 07 bid normalization</a>.</p>
             </div>
             <div class="slide-foot">
@@ -3678,54 +4479,146 @@
 
         <section class="slide-canvas growth-slide" id="slide-19" data-index="19">
             <div class="slide-head">
-                <p class="kicker">Build stage 2 · Release B · Steps 01–03</p>
                 <h2 class="title">Turn planning signals into an approved brief</h2>
-                <div class="subtitle">Add the agents that define the need before a sourcing event opens.</div>
             </div>
             <div class="content-body">
-                <figure class="growth-map">
-                    <img src="assets/agent-maps/agent-map-01-03.png" width="2240" height="760" alt="A01 and A02 plan demand and supply, A03 assesses market opportunities, and A04 and A05 prepare the sourcing scope. C06 and C01 appear as build candidates.">
-                    <figcaption class="growth-map-links">
-                        <a href="assets/agent-maps/agent-map-01-03.png" target="_blank" rel="noopener">Open full-size map</a>
-                    </figcaption>
+                <figure>
+                    <figcaption class="lifecycle-scroll-hint lifecycle-zoom-hint">Scroll horizontally to see steps 01–03</figcaption>
+                    <div class="lifecycle-scroll" role="region" aria-labelledby="lifecycle-release-b" tabindex="0">
+                        <div class="lifecycle-stages lifecycle-zoom">
+                            <div class="lifecycle-stage">
+                                <h3 class="lifecycle-stage-head" id="lifecycle-release-b">
+                                    <span class="growth-label">Build stage 2 · Release B</span>
+                                    <span>Demand planning, market discovery &amp; intake</span>
+                                </h3>
+                                <ol class="lifecycle-steps" role="list">
+                                    <li>
+                                        <span class="lifecycle-marker">01</span>
+                                        <h4>Demand &amp; supply planning</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A01" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A01</span> Demand Planning
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A02" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon specialist" role="img" aria-label="Specialist"></span>
+                                                    <span class="growth-id">A02</span> Inventory &amp; Supply Planning
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C06" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C06</span> Supply Network Resilience
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C01" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C01</span> Supplier &amp; Item Master Data Steward
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C02" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C02</span> Capacity &amp; Production Coordination
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The demand planner validates the forecast. The inventory planner accepts the stock policy.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Demand scenario, inventory gaps and replenishment options.</p>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">02</span>
+                                        <h4>Opportunity &amp; market discovery</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A03" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon cross-stage" role="img" aria-label="Cross-stage"></span>
+                                                    <span class="growth-id">A03</span> Market &amp; Opportunity Intelligence
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C06" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C06</span> Supply Network Resilience
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The category manager assesses options. The sales capture lead checks tender fit.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Market brief and sourcing opportunities for the category owner.</p>
+                                    </li>
+                                    <li>
+                                        <span class="lifecycle-marker">03</span>
+                                        <h4>Intake &amp; technical scope</h4>
+                                        <ul class="lifecycle-agents" role="list">
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A04" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon" role="img" aria-label="Stage core"></span>
+                                                    <span class="growth-id">A04</span> Intake &amp; Scope Clarification
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A05" target="_blank" rel="noopener">
+                                                    <span class="lifecycle-role-icon specialist" role="img" aria-label="Specialist"></span>
+                                                    <span class="growth-id">A05</span> Technical Requirements
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div class="lifecycle-candidates">
+                                            <p>Build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C01" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C01</span> Supplier &amp; Item Master Data Steward
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <p>Supporting build candidates</p>
+                                            <ul role="list">
+                                                <li>
+                                                    <a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#C05" target="_blank" rel="noopener">
+                                                        <span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span>
+                                                        <span class="growth-id">C05</span> Service Acceptance &amp; Milestone Verification
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p class="lifecycle-review"><strong>Human review</strong> The requester confirms the need. The budget owner and engineering review the scope.</p>
+                                        <p class="lifecycle-output"><strong>Handoff</strong> · Approved sourcing brief with specifications and acceptance criteria.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lifecycle-zoom-footer">
+                        <ul class="lifecycle-legend" role="list" aria-label="Agent role markers">
+                            <li><span class="lifecycle-role-icon" aria-hidden="true"></span> Stage core</li>
+                            <li><span class="lifecycle-role-icon specialist" aria-hidden="true"></span> Specialist</li>
+                            <li><span class="lifecycle-role-icon cross-stage" aria-hidden="true"></span> Cross-stage</li>
+                            <li><span class="lifecycle-role-icon build-candidate" aria-hidden="true"></span> Build candidate</li>
+                        </ul>
+                        <div class="growth-map-links">
+                            <a href="assets/agent-maps/agent-map-01-03.png" target="_blank" rel="noopener">Open reference map</a>
+                        </div>
+                    </div>
                 </figure>
-                <details class="growth-map-details">
-                    <summary>Linked roles and handoffs</summary>
-                    <ol class="growth-flow" aria-label="Workflow sequence">
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 01</p>
-                                <h3>Demand &amp; supply planning</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A01" target="_blank" rel="noopener"><span class="growth-id">A01</span>Demand Planning</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A02" target="_blank" rel="noopener"><span class="growth-id">A02</span>Inventory &amp; Supply Planning</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Demand scenario, inventory gaps and replenishment options.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 02</p>
-                                <h3>Opportunity &amp; market discovery</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A03" target="_blank" rel="noopener"><span class="growth-id">A03</span>Market &amp; Opportunity Intelligence</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Market brief and sourcing opportunities for the category owner.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="growth-node">
-                                <p class="growth-label">Step 03</p>
-                                <h3>Intake &amp; technical scope</h3>
-                                <ul class="growth-list">
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A04" target="_blank" rel="noopener"><span class="growth-id">A04</span>Intake &amp; Scope Clarification</a></li>
-                                    <li><a class="growth-role" href="https://procurement-lead.ca/industry-solution/undocument/#A05" target="_blank" rel="noopener"><span class="growth-id">A05</span>Technical Requirements</a></li>
-                                </ul>
-                                <p class="growth-handoff"><strong>Handoff</strong> · Approved sourcing brief with specifications and acceptance criteria.</p>
-                            </div>
-                        </li>
-                    </ol>
-                </details>
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Capture requester and technical sign-off, then use the brief to open <a href="#slide-18">step 04 supplier qualification</a>.</p>
             </div>
             <div class="slide-foot">
@@ -3807,12 +4700,13 @@
                         <div class="summit-meta-tags">
                             <a href="https://procurement-lead.ca/" target="_blank" rel="noopener" class="summit-tag"><i class="fa-solid fa-brain"></i> <span>Agentic Procurement</span> <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; margin-left: 2px;"></i></a>
                             <span class="summit-tag"><i class="fa-solid fa-handshake"></i> Dual-Agent Negotiation</span>
+                            <span class="summit-tag"><i class="fa-solid fa-industry" aria-hidden="true"></i> Agentic Factory</span>
                             <span class="summit-tag"><i class="fa-solid fa-location-dot"></i> Vancouver, BC</span>
                         </div>
                     </div>
                     <div class="summit-cta-box">
-                        <a href="https://aisummit-vancouver2026.connextium.xyz/" target="_blank" rel="noopener" class="summit-primary-btn" id="summit-external-link">
-                            <span>Explore Summit Programme</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <a href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation" target="_blank" rel="noopener" class="summit-primary-btn" id="summit-external-link">
+                            <span>Explore Full Lifecycle Programme</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
@@ -3826,20 +4720,20 @@
 
         <section class="slide-canvas seeding-slide" id="slide-22" data-index="22">
             <div class="slide-head">
-                <h2 class="title">Seeding 1 · Fund the first client workflow</h2>
-                <div class="subtitle">Build and validate A10–A15 across evaluation, negotiation, and draft agreement review</div>
+                <h2 class="title">Seeding 1 · Fund a repeatable client workflow</h2>
+                <div class="subtitle">Build on pre-seed pilots to complete and validate the A10–A15 workflow</div>
             </div>
             <div class="content-body">
                 <div class="funding-split">
                     <div class="large-stat-card">
-                        <p class="giant-metric-number">C$750,000</p>
-                        <p class="stat-desc-lead">12 months · C$62,500 per month</p>
+                        <p class="giant-metric-number">$750,000</p>
+                        <p class="stat-desc-lead">12 months · $62,500 per month</p>
                         <p>About four full-time equivalents across engineering, procurement workflows, and pilot delivery.</p>
                     </div>
                     <div class="table-responsive">
                         <table class="deck-table funding-table">
                             <thead>
-                                <tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr>
+                                <tr><th scope="col">Use of funds</th><th scope="col">$</th></tr>
                             </thead>
                             <tbody>
                                 <tr><td>Team and payroll costs</td><td>$540,000</td></tr>
@@ -3855,27 +4749,233 @@
             </div>
             <div class="slide-foot">
                 <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Planning estimate · About C$135k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-note">Planning estimate · About $135k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
                 <div class="foot-num">22</div>
             </div>
         </section>
 
-        <section class="slide-canvas seeding-slide" id="slide-23" data-index="23">
+        <section class="slide-canvas seeding-slide growth-slide" id="slide-23" data-index="23">
             <div class="slide-head">
-                <h2 class="title">Seeding 2 · Fund upstream agents and reusable deployments</h2>
-                <div class="subtitle">Add A01–A09 to cover lifecycle steps 01–06 and connect the full 01–09 workflow</div>
+                <h2 class="title">Seeding 2 · Fund the full lifecycle and reusable deployments</h2>
+                <div class="subtitle">Extend the workflow from the step 09 contract handoff through supplier performance and renewal</div>
             </div>
             <div class="content-body">
-                <div class="funding-split">
+                <figure>
+                    <figcaption class="lifecycle-caption seeding-allocation-heading">
+                        <strong id="seeding-2-allocation">Downstream agent allocation</strong>
+                        <span class="lifecycle-scroll-hint">Scroll horizontally to see steps 09–16</span>
+                        <a href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation" target="_blank" rel="noopener">Full allocation map</a>
+                    </figcaption>
+                    <div class="lifecycle-scroll" role="region" aria-labelledby="seeding-2-allocation" tabindex="0">
+                        <div class="lifecycle-stages seeding-axis">
+                            <div class="lifecycle-stages seeding-axis-row">
+                                <section class="lifecycle-stage first-build" aria-labelledby="seeding-2-handoff">
+                                    <h3 class="lifecycle-stage-head growth-label" id="seeding-2-handoff">Seeding 1 handoff</h3>
+                                    <ol class="lifecycle-steps" role="list" start="9">
+                                        <li>
+                                            <span class="lifecycle-marker">09</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-9-title" target="_blank" rel="noopener">Contracts &amp; obligations</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A15" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A15</span> Contract &amp; Obligation
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+                                </section>
+                                <section class="lifecycle-stage" aria-labelledby="seeding-2-execution">
+                                    <h3 class="lifecycle-stage-head growth-label" id="seeding-2-execution">Seeding 2 · Orders and execution</h3>
+                                    <ol class="lifecycle-steps" role="list" start="10">
+                                        <li>
+                                            <span class="lifecycle-marker">10</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-10-title" target="_blank" rel="noopener">Orders &amp; confirmations</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A16" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A16</span> Order &amp; Confirmation
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="lifecycle-marker">11</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-11-title" target="_blank" rel="noopener">Production &amp; inventory execution</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A17" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A17</span> Supply Assurance &amp; Recovery
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="lifecycle-marker">12</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-12-title" target="_blank" rel="noopener">Logistics &amp; delivery</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A18" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A18</span> Logistics &amp; Receipt
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+                                </section>
+                            </div>
+                            <div class="lifecycle-stages seeding-axis-row">
+                                <section class="lifecycle-stage" aria-labelledby="seeding-2-finance">
+                                    <h3 class="lifecycle-stage-head growth-label" id="seeding-2-finance">Seeding 2 · Quality, finance and renewal</h3>
+                                    <ol class="lifecycle-steps" role="list" start="13">
+                                        <li>
+                                            <span class="lifecycle-marker">13</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-13-title" target="_blank" rel="noopener">Quality &amp; circular return</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A19" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A19</span> Quality &amp; Returns
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="lifecycle-marker">14</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-14-title" target="_blank" rel="noopener">Invoice &amp; reconciliation</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A20" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A20</span> Invoice Verification &amp; Resolution
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="lifecycle-marker">15</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-15-title" target="_blank" rel="noopener">Treasury &amp; settlement</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A21" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A21</span> Treasury &amp; Payment Readiness
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A22" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A22</span> Settlement Reconciliation
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="lifecycle-marker">16</span>
+                                            <h4>
+                                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#stage-16-title" target="_blank" rel="noopener">Performance &amp; renewal</a>
+                                            </h4>
+                                            <ul class="lifecycle-agents" role="list">
+                                                <li>
+                                                    <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#A23" target="_blank" rel="noopener">
+                                                        <span class="growth-id">A23</span> Supplier Performance &amp; Renewal
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+                <div class="seeding-role-catalog">
+                    <div class="seeding-role-band">
+                        <h3>Shared across all steps</h3>
+                        <ul role="list">
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#S01" target="_blank" rel="noopener">
+                                    <span class="growth-id">S01</span> Case &amp; Task Coordination
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#S02" target="_blank" rel="noopener">
+                                    <span class="growth-id">S02</span> Knowledge &amp; Evidence Stewardship
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#S03" target="_blank" rel="noopener">
+                                    <span class="growth-id">S03</span> Policy &amp; Authority Review
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#S04" target="_blank" rel="noopener">
+                                    <span class="growth-id">S04</span> Communication &amp; Document Coordination
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="seeding-role-band">
+                        <h3>Build candidates</h3>
+                        <ul role="list">
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C01" target="_blank" rel="noopener">
+                                    <span class="growth-id">C01</span> Supplier &amp; Item Master Data Steward
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C02" target="_blank" rel="noopener">
+                                    <span class="growth-id">C02</span> Capacity &amp; Production Coordination
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C03" target="_blank" rel="noopener">
+                                    <span class="growth-id">C03</span> Trade &amp; Logistics Compliance
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C04" target="_blank" rel="noopener">
+                                    <span class="growth-id">C04</span> Sustainability &amp; Chain-of-Custody
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C05" target="_blank" rel="noopener">
+                                    <span class="growth-id">C05</span> Service Acceptance &amp; Milestone Verification
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C06" target="_blank" rel="noopener">
+                                    <span class="growth-id">C06</span> Supply Network Resilience
+                                </a>
+                            </li>
+                            <li>
+                                <a class="seeding-role-link" href="https://procurement-lead.ca/industry-solution/undocument/Procurement_SCM_Agent_Allocation#C07" target="_blank" rel="noopener">
+                                    <span class="growth-id">C07</span> Counterparty Identity &amp; Payment Change
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="funding-split seeding-budget">
                     <div class="large-stat-card">
-                        <p class="giant-metric-number">C$2.5 million</p>
-                        <p class="stat-desc-lead">18 months · About C$139,000 per month</p>
+                        <p class="giant-metric-number">$2.5 million</p>
+                        <p class="stat-desc-lead">18 months · About $139,000 per month</p>
                         <p>About eight full-time equivalents across agent engineering, integrations, evaluation, and client implementation.</p>
                     </div>
                     <div class="table-responsive">
                         <table class="deck-table funding-table">
                             <thead>
-                                <tr><th scope="col">Use of funds</th><th scope="col">CAD</th></tr>
+                                <tr><th scope="col">Use of funds</th><th scope="col">$</th></tr>
                             </thead>
                             <tbody>
                                 <tr><td>Team and payroll costs</td><td>$1,650,000</td></tr>
@@ -3891,7 +4991,7 @@
             </div>
             <div class="slide-foot">
                 <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Conditional on Seeding 1 results · About C$137.5k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
+                <div class="foot-note">Conditional on Seeding 1 results · About $137.5k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
                 <div class="foot-num">23</div>
             </div>
         </section>
@@ -3993,8 +5093,9 @@
 
             // Keyboard navigation
             window.addEventListener('keydown', (e) => {
-                if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-                if (e.key === ' ' && document.activeElement.matches('summary, a, button')) return;
+                const focusedElement = document.activeElement;
+                if (focusedElement.matches('.lifecycle-scroll, input, select, textarea')) return;
+                if (e.key === ' ' && focusedElement.matches('summary, a, button')) return;
                 if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
                     e.preventDefault();
                     scrollToSlide(currentSlideIndex + 1);
