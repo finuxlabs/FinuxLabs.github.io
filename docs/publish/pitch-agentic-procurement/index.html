@@ -1551,16 +1551,22 @@
         }
 
         .seeding-budget .giant-metric-number {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 10px;
             font-size: clamp(1.9rem, 3.25vw, 3rem);
         }
 
-        .seeding-budget .stat-desc-lead {
-            margin-bottom: 6px;
+        .seeding-duration {
+            color: var(--ink);
             font-size: 0.9rem;
-            text-wrap: balance;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: normal;
         }
 
-        .seeding-budget .large-stat-card p:last-child {
+        .seeding-team-note {
             color: var(--ink-sec);
             font-size: 0.82rem;
         }
@@ -4968,9 +4974,8 @@
                 </div>
                 <div class="funding-split seeding-budget">
                     <div class="large-stat-card">
-                        <p class="giant-metric-number">$2.5 million</p>
-                        <p class="stat-desc-lead">12 months · About $208,000 per month</p>
-                        <p>About 12 full-time equivalents across agent engineering, integrations, evaluation, and client implementation.</p>
+                        <p class="giant-metric-number">$2.5 million <span class="seeding-duration">over 18 months</span></p>
+                        <p class="seeding-team-note">About eight full-time equivalents across agent engineering, integrations, evaluation, and client implementation.</p>
                     </div>
                     <div class="table-responsive">
                         <table class="deck-table funding-table">
