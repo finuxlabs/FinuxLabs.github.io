@@ -526,12 +526,20 @@
             position: absolute;
             right: 48px;
             bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 0.65em;
             font-size: 0.95rem;
             font-weight: 700;
             color: var(--dark-muted);
             letter-spacing: 0.06em;
-            text-transform: uppercase;
             z-index: 5;
+        }
+
+        .cover-brand-logo {
+            flex: none;
+            width: 5.25em;
+            height: auto;
         }
 
         .cover-headline {
@@ -1914,7 +1922,7 @@
 
             .cover-brand-bottom {
                 right: 24px;
-                bottom: 20px;
+                bottom: 12px;
                 font-size: 0.82rem;
             }
 
@@ -2206,6 +2214,12 @@
             .cover-brand-title {
                 font-size: 1.6rem;
                 margin-bottom: 14px;
+            }
+
+            .cover-brand-bottom {
+                position: static;
+                align-self: flex-end;
+                margin: 0 24px 12px;
             }
 
             .cover-headline {
@@ -3235,7 +3249,6 @@
                 font-weight: 700 !important;
                 color: var(--dark-muted) !important;
                 letter-spacing: 0.06em !important;
-                text-transform: uppercase !important;
                 z-index: 5 !important;
             }
             .slide16-left {
@@ -3330,12 +3343,15 @@
                     </div>
                     <div class="cover-meta">
                         <div class="cover-raise-tag">$220,000 Pre-seed</div>
-                        <div class="cover-date-tag">October 2026</div>
+                        <div class="cover-date-tag">November 2026</div>
                     </div>
                 </div>
                 <div class="cover-right-bg" style="background-image: url('assets/slide_1_img_1.png');"></div>
             </div>
-            <div class="cover-brand-bottom">Finux Labs</div>
+            <div class="cover-brand-bottom">
+                <img class="cover-brand-logo" src="../../images/finux-new-logo-2027-orange.png" width="480" height="195" alt="">
+                <span>FiAiiX<br>( Previous Finux Labs )</span>
+            </div>
         </section>
 
         <!-- ==================== SLIDE 2 (LIGHT THEME) ==================== -->
@@ -3360,8 +3376,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Finux Labs Pitch Deck · Confidential</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">FiAiiX Pitch Deck · Confidential</div>
                 <div class="foot-num">02</div>
             </div>
         </section>
@@ -3410,8 +3426,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Finux Labs Pitch Deck · Confidential</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">FiAiiX Pitch Deck · Confidential</div>
                 <div class="foot-num">03</div>
             </div>
         </section>
@@ -3460,8 +3476,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Finux Labs Pitch Deck · Confidential</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">FiAiiX Pitch Deck · Confidential</div>
                 <div class="foot-num">04</div>
             </div>
         </section>
@@ -3526,7 +3542,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Roadmap capability. Agents propose terms. Authorized people review, refine or approve the final agreement.</div>
                 <div class="foot-num">05</div>
             </div>
@@ -3583,7 +3599,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Potential defensibility: approved term histories, cost-model coverage and measurable customer outcomes.</div>
                 <div class="foot-num">06</div>
             </div>
@@ -3620,7 +3636,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">ABC Electronics illustrative case, USD. Demonstration data. Alpha status does not establish commercial traction.</div>
                 <div class="foot-num">07</div>
             </div>
@@ -3700,7 +3716,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Illustrative annual costs in USD. 52 weeks, 95% cycle service, price-only inventory value. Supplier 3 freight: $7.25/100 lb.</div>
                 <div class="foot-num">08</div>
             </div>
@@ -3739,8 +3755,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Actual guest sample workspace. Displayed financial values are USD demonstration data, not Finux Labs results.</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">Actual guest sample workspace. Displayed financial values are USD demonstration data, not FiAiiX results.</div>
                 <div class="foot-num">09</div>
             </div>
         </section>
@@ -3781,7 +3797,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">ISED, Key Small Business Statistics 2025, December 2024 counts. Fit rate and subscription value below are planning assumptions.</div>
                 <div class="foot-num">10</div>
             </div>
@@ -3801,7 +3817,7 @@
                             <tr>
                                 <th style="width: 24%;">Alternative</th>
                                 <th style="width: 38%;">Established strength</th>
-                                <th style="width: 38%;">Finux Labs’ proposed focus</th>
+                                <th style="width: 38%;">FiAiiX’s proposed focus</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -3821,7 +3837,7 @@
                                 <td>Inventory, freight and cash trade-offs in buyer preparation</td>
                             </tr>
                             <tr style="background: var(--lavender-light);">
-                                <td style="color: var(--primary-purple); font-weight: 800;">Finux Labs</td>
+                                <td style="color: var(--primary-purple); font-weight: 800;">FiAiiX</td>
                                 <td><strong>Two working alpha tools</strong></td>
                                 <td><strong>Agent negotiation with human review and finance checks</strong></td>
                             </tr>
@@ -3831,8 +3847,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Competitor scope reflects official descriptions. Finux Labs’ dual-agent negotiation and finance connection remain planned.</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">Competitor scope reflects official descriptions. FiAiiX’s dual-agent negotiation and finance connection remain planned.</div>
                 <div class="foot-num">11</div>
             </div>
         </section>
@@ -3892,7 +3908,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">All prices CAD. Usage rates and whether fees combine remain to validate. Pilot fees do not count as subscription ARR.</div>
                 <div class="foot-num">12</div>
             </div>
@@ -3937,8 +3953,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Finux Labs Pitch Deck · Confidential</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">FiAiiX Pitch Deck · Confidential</div>
                 <div class="foot-num">13</div>
             </div>
         </section>
@@ -4002,8 +4018,8 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
-                <div class="foot-note">Finux Labs Pitch Deck · Confidential</div>
+                <div class="foot-brand">FiAiiX</div>
+                <div class="foot-note">FiAiiX Pitch Deck · Confidential</div>
                 <div class="foot-num">14</div>
             </div>
         </section>
@@ -4069,7 +4085,7 @@
             </div>
 
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Government R&D support may extend runway, subject to eligibility and approval. The base plan excludes unapproved assistance.</div>
                 <div class="foot-num">15</div>
             </div>
@@ -4194,7 +4210,7 @@
                 <p class="growth-checkpoint"><strong>Factory model</strong> · Reuse agent roles and handoffs. Configure each client’s category rules, source systems and approval workflow.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#axis-title" target="_blank" rel="noopener">Procurement lifecycle · agent cohesion map</a></div>
                 <div class="foot-num">16</div>
             </div>
@@ -4339,7 +4355,7 @@
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Run a full quote-to-draft case with source evidence and recorded reviewer decisions. Send revised terms back through cost and feasibility checks.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-7-title" target="_blank" rel="noopener">Steps 07–09</a> · <a href="https://procurement-lead.ca/industry-solution/pcb-5410-negotiation/#draft-agreement" target="_blank" rel="noopener">PCB-5410 test and preliminary draft</a></div>
                 <div class="foot-num">17</div>
             </div>
@@ -4480,7 +4496,7 @@
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Pass approved supplier offers and their source documents into <a href="#slide-17">step 07 bid normalization</a>.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-4-title" target="_blank" rel="noopener">Procurement Lead · Steps 04–06</a></div>
                 <div class="foot-num">18</div>
             </div>
@@ -4631,7 +4647,7 @@
                 <p class="growth-checkpoint"><strong>Build checkpoint</strong> · Capture requester and technical sign-off, then use the brief to open <a href="#slide-18">step 04 supplier qualification</a>.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#stage-1-title" target="_blank" rel="noopener">Procurement Lead · Steps 01–03</a></div>
                 <div class="foot-num">19</div>
             </div>
@@ -4691,7 +4707,7 @@
                 <p class="growth-checkpoint"><strong>Test reuse</strong> · Deploy the workflow for a second client and measure configuration time and approval coverage.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note"><a href="https://procurement-lead.ca/industry-solution/undocument/#S01" target="_blank" rel="noopener">Procurement Lead · Shared roles S01–S04</a></div>
                 <div class="foot-num">20</div>
             </div>
@@ -4721,7 +4737,7 @@
                 </div>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Connected Intelligence · AI Summit Vancouver 2026 · Connextium Event Companion</div>
                 <div class="foot-num">21</div>
             </div>
@@ -4757,7 +4773,7 @@
                 <p class="growth-checkpoint"><strong>Gate</strong> · Two paid pilots measured against client baselines, a repeatable second deployment, and a recorded decision for every action that requires approval.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Planning estimate · About $135k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
                 <div class="foot-num">22</div>
             </div>
@@ -4999,7 +5015,7 @@
                 <p class="growth-checkpoint"><strong>Targets</strong> · Five active client deployments, one template reused across at least two clients, and tracked configuration time per deployment.</p>
             </div>
             <div class="slide-foot">
-                <div class="foot-brand">Finux Labs</div>
+                <div class="foot-brand">FiAiiX</div>
                 <div class="foot-note">Conditional on Seeding 1 results · About $137.5k per FTE-year including payroll costs · <a href="https://www.jobbank.gc.ca/wagereport/location/BC?wbdisable=true">Job Bank B.C. wage context</a></div>
                 <div class="foot-num">23</div>
             </div>
