@@ -326,6 +326,21 @@
             box-shadow: 0 12px 36px rgba(24, 52, 64, 0.16);
         }
 
+        .redirect-brand {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .redirect-logo {
+            display: block;
+            width: 6rem;
+            height: auto;
+        }
+
         .brand-pill {
             display: inline-flex;
             align-items: center;
@@ -338,7 +353,6 @@
             background: rgba(13, 190, 133, 0.12);
             padding: 5px 14px;
             border-radius: 999px;
-            margin-bottom: 12px;
         }
 
         .brand-dot {
@@ -565,7 +579,7 @@
                     <g id="ridgeDecor"></g>
                 </g>
                 <!-- One set of signs follows the journey without repeating with the terrain. -->
-                <g id="roadSigns" role="img" aria-label="The plan: $0, one niche, run the site, take the prod, Agent work w/ you, 2 clients, $1B"></g>
+                <g id="roadSigns" role="img" aria-label="The plan: $0, one niche, run the site, take the prod, Agent work w/ you, 2 clients, $1B, x 10, x 100"></g>
             </svg>
 
             <svg class="snowfall" viewBox="0 0 760 330" preserveAspectRatio="none">
@@ -728,9 +742,12 @@
         </div>
 
         <div class="redirect-info">
-            <div class="brand-pill">
-                <span class="brand-dot"></span>
-                <span>Finux Labs Signal</span>
+            <div class="redirect-brand">
+                <img class="redirect-logo" src="docs/images/finux-new-logo-2027-orange.png" width="480" height="195" alt="FiAiiX">
+                <div class="brand-pill">
+                    <span class="brand-dot"></span>
+                    <span>Finux Labs Signal</span>
+                </div>
             </div>
             <h1>Blazing the Trail ...</h1>
             <div class="progress-track" role="progressbar" aria-label="Redirecting to Finux Labs Signal">
@@ -931,7 +948,7 @@
                 });
             }
 
-            // ---- Roadside plan signs: $0 -> one niche -> ... -> $1B, standing beside the trail ----
+            // ---- Roadside signs ----
             var signG = document.getElementById('roadSigns');
             var SIGN_FONT = "'Patrick Hand', 'Comic Sans MS', 'Marker Felt', cursive";
             var planSigns = [
@@ -941,7 +958,12 @@
                 { lines: ['take', 'the prod'], fill: 'url(#signWood)', w: 76, h: 36, fs: 13.5, tilt: 2 },
                 { lines: ['Agent work', 'w/ you'], fill: 'url(#signWood)', w: 86, h: 36, fs: 13, tilt: -2 },
                 { lines: ['2', 'clients'], fill: 'url(#signWood)', w: 66, h: 36, fs: 13.5, tilt: 3 },
-                { lines: ['$1B'], arrow: true, fill: 'url(#signWood)', w: 48, h: 24, fs: 17, tilt: -2 }
+                { lines: ['$1B'], arrow: true, fill: 'url(#signWood)', w: 48, h: 24, fs: 17, tilt: -2, worldX: JOURNEY_DISTANCE - 80 }
+            ];
+            var finishX = P / 2 + JOURNEY_DISTANCE;
+            var finishSigns = [
+                { lines: ['x 10'], arrow: true, fill: 'url(#signWood)', w: 50, h: 24, fs: 17, tilt: 2, worldX: finishX - 60 },
+                { lines: ['x 100'], arrow: true, fill: 'url(#signWood)', w: 58, h: 24, fs: 17, tilt: -2, worldX: finishX + 15 }
             ];
             // Keep the entire post-foot tuft off the road; use the same base for creek checks and drawing.
             function signBaseY(x) { return trailY(x) - trailHalf(x) - 6; }
@@ -959,16 +981,6 @@
                 }
                 return true;
             }
-            var signSlots = planSigns.map(function (sg, i) {
-                // Start ahead of the rider and keep the final milestone near the end of the 24-second trip.
-                var x = P / 2 + 160 + i * ((JOURNEY_DISTANCE - 280) / (planSigns.length - 1));
-                for (var d = 0; d <= 60; d += 3) {
-                    if (baseClear(x + d)) { x += d; break; }
-                    if (baseClear(x - d)) { x -= d; break; }
-                }
-                return x;
-            });
-
             function drawSign(sg, bx, ox) {
                 var n = near(bx);
                 var s = 0.8 + 0.4 * n;                 // perspective: bigger when nearer the viewer
@@ -1030,8 +1042,14 @@
                 creeks.forEach(function (c) { drawCreek(c, ox); });
                 drawRidge(ox);
             });
-            planSigns.forEach(function (sg, i) {
-                var worldX = signSlots[i], localX = mod(worldX);
+            var planSignGap = (JOURNEY_DISTANCE - 280) / (planSigns.length - 1);
+            planSigns.concat(finishSigns).forEach(function (sg, i) {
+                var worldX = sg.worldX === undefined ? P / 2 + 160 + i * planSignGap : sg.worldX;
+                for (var d = 0; d <= 60; d += 3) {
+                    if (baseClear(worldX + d)) { worldX += d; break; }
+                    if (baseClear(worldX - d)) { worldX -= d; break; }
+                }
+                var localX = mod(worldX);
                 drawSign(sg, localX, worldX - localX);
             });
 
